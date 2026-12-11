@@ -1,0 +1,27 @@
+# Overlay: fine-tuned FER ResNet18 emotion logits (ImageNet → FER-2013)
+# Prefer logits over 512-D embeddings: clearer Neutral→Happy deviation for PTFEA.
+features:
+  type: emotion_logits
+  fer_checkpoint: models/fer/resnet18_fer2013.pt
+  dim: 7
+
+baseline:
+  quality:
+    mouth_height_dim: -1
+    max_feature_temporal_std: 5.0
+
+face:
+  # auto: frames <=256px (FER-2013 T/P/R clips) = direct crop; real videos = MediaPipe face crop.
+  mode: auto
+  gates:
+    enabled: false
+
+deviation:
+  metric: zscore_l2
+  smooth:
+    method: moving_average
+    window_seconds: 0.4
+
+threshold:
+  percentile: 90
+  k_std: 0.75

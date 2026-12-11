@@ -1,0 +1,5 @@
+# Overlay: median smooth instead of moving average
+deviation:
+  smooth:
+    method: median
+    window_seconds: 0.5

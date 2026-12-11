@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "clip_id": "custom_s01_transient_01",
+  "source": "custom",
+  "video_path": "data/raw/custom/s01/transient_01.mp4",
+  "subject_id": "s01",
+  "fps": 30,
+  "duration_s": 18.0,
+  "usable": true,
+  "annotator_id": "annA",
+  "annotation_date": "2026-12-01",
+  "confidence": "high",
+  "baseline": {
+    "mode": "leading_window",
+    "start_s": 0.0,
+    "end_s": 8.0,
+    "notes": "Relaxed neutral face, mouth closed."
+  },
+  "elevated_segments": [
+    {
+      "seg_id": 1,
+      "start_s": 9.2,
+      "end_s": 10.0,
+      "returned_to_baseline": true,
+      "emotion_hint": "Happy",
+      "notes": "Brief smile then return."
+    }
+  ],
+  "clip_class": "Transient",
+  "dominant_emotion": "Happy",
+  "notes": "Scripted: Normal → Happy → Normal",
+  "params_reference": {
+    "T_min": 0.4,
+    "T_short": 1.5,
+    "T_long": 3.0,
+    "K_rec": 2
+  }
+}

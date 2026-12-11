@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "clip_id": "custom_s01_persistent_01",
+  "source": "custom",
+  "video_path": "data/raw/custom/s01/persistent_01.mp4",
+  "subject_id": "s01",
+  "fps": 30,
+  "duration_s": 20.0,
+  "usable": true,
+  "annotator_id": "annA",
+  "annotation_date": "2026-12-01",
+  "confidence": "high",
+  "baseline": {
+    "mode": "leading_window",
+    "start_s": 0.0,
+    "end_s": 8.0,
+    "notes": ""
+  },
+  "elevated_segments": [
+    {
+      "seg_id": 1,
+      "start_s": 8.5,
+      "end_s": 13.5,
+      "returned_to_baseline": false,
+      "emotion_hint": "Happy",
+      "notes": "Sustained smile until end of clip."
+    }
+  ],
+  "clip_class": "Persistent",
+  "dominant_emotion": "Happy",
+  "notes": "Scripted: Normal → Happy (hold).",
+  "params_reference": {
+    "T_min": 0.4,
+    "T_short": 1.5,
+    "T_long": 3.0,
+    "K_rec": 2
+  }
+}

@@ -1,0 +1,542 @@
+{
+  "fer_finetune": {
+    "dataset": "FER-2013 (public)",
+    "pretrained_backbone": "torchvision ResNet18 ImageNet1K_V1",
+    "fine_tuned_on": "/home/md-rayhan/ptfea/data/raw/fer2013/train.csv.zip",
+    "n_loaded": 12000,
+    "n_train": 10200,
+    "n_val": 1800,
+    "final_val_acc": 0.48944444444444446,
+    "best_val_acc": 0.48944444444444446,
+    "final_train_acc": 0.5037254901493297,
+    "checkpoint": "/home/md-rayhan/ptfea/models/fer/resnet18_fer2013.pt",
+    "history": [
+      {
+        "stage": 1,
+        "epoch": 1,
+        "train_acc": 0.21009803921568626,
+        "val_acc": 0.26722222222222225,
+        "train_loss": 1.9942280975042606,
+        "val_loss": 1.9349256870481704
+      },
+      {
+        "stage": 1,
+        "epoch": 2,
+        "train_acc": 0.2538235293883903,
+        "val_acc": 0.2877777777777778,
+        "train_loss": 1.8812303423414043,
+        "val_loss": 1.898026656574673
+      },
+      {
+        "stage": 2,
+        "epoch": 1,
+        "train_acc": 0.31843137252564524,
+        "val_acc": 0.4061111111111111,
+        "train_loss": 1.7887290824628344,
+        "val_loss": 1.584861609141032
+      },
+      {
+        "stage": 2,
+        "epoch": 2,
+        "train_acc": 0.41549019610180576,
+        "val_acc": 0.44055555555555553,
+        "train_loss": 1.5050303842507156,
+        "val_loss": 1.5188915758662753
+      },
+      {
+        "stage": 2,
+        "epoch": 3,
+        "train_acc": 0.46068627450980393,
+        "val_acc": 0.45111111111111113,
+        "train_loss": 1.3598702977685366,
+        "val_loss": 1.4215768384933472
+      },
+      {
+        "stage": 2,
+        "epoch": 4,
+        "train_acc": 0.5037254901493297,
+        "val_acc": 0.48944444444444446,
+        "train_loss": 1.2430849741019454,
+        "val_loss": 1.3999778360790676
+      }
+    ],
+    "emotions": [
+      "Angry",
+      "Disgust",
+      "Fear",
+      "Happy",
+      "Sad",
+      "Surprise",
+      "Neutral"
+    ]
+  },
+  "fer_tpr_e2e": {
+    "proto_accuracy": 1.0,
+    "proto_n": 3,
+    "proto_results": {
+      "Transient": {
+        "expect": "Transient",
+        "got": "Transient",
+        "ok": true,
+        "K": 1,
+        "D_max": 1.4,
+        "tau": 2.8332264469880144
+      },
+      "Persistent": {
+        "expect": "Persistent",
+        "got": "Persistent",
+        "ok": true,
+        "K": 1,
+        "D_max": 5.7,
+        "tau": 2.8332264469880144
+      },
+      "Recurrent": {
+        "expect": "Recurrent",
+        "got": "Recurrent",
+        "ok": true,
+        "K": 2,
+        "D_max": 1.4,
+        "tau": 2.8332264469880144
+      }
+    },
+    "video_results": {
+      "Transient": {
+        "expect": "Transient",
+        "got": "Transient",
+        "ok": true,
+        "K": 1,
+        "D_max": 1.7
+      },
+      "Persistent": {
+        "expect": "Persistent",
+        "got": "Persistent",
+        "ok": true,
+        "K": 1,
+        "D_max": 5.7
+      },
+      "Recurrent": {
+        "expect": "Recurrent",
+        "got": "Recurrent",
+        "ok": true,
+        "K": 2,
+        "D_max": 2.0
+      }
+    },
+    "features": {
+      "type": "emotion_logits",
+      "dim": 7,
+      "fer_checkpoint": "models/fer/resnet18_fer2013.pt"
+    },
+    "prototype_distance_l2": 2.898983684822464
+  },
+  "synthetic_rules": {
+    "n": 120,
+    "accuracy": 0.9583333333333334,
+    "macro_f1": 0.9586747997764947,
+    "confusion_matrix": [
+      [
+        30,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        29,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        26,
+        4
+      ],
+      [
+        0,
+        0,
+        0,
+        30
+      ]
+    ],
+    "labels": [
+      "BaselineStable",
+      "Transient",
+      "Persistent",
+      "Recurrent"
+    ],
+    "per_class": {
+      "BaselineStable": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 30
+      },
+      "Transient": {
+        "precision": 1.0,
+        "recall": 0.9666666666666667,
+        "f1": 0.9830508474576272,
+        "support": 30
+      },
+      "Persistent": {
+        "precision": 1.0,
+        "recall": 0.8666666666666667,
+        "f1": 0.9285714285714286,
+        "support": 30
+      },
+      "Recurrent": {
+        "precision": 0.8571428571428571,
+        "recall": 1.0,
+        "f1": 0.9230769230769231,
+        "support": 30
+      }
+    }
+  },
+  "personalization_ablation": {
+    "available": true,
+    "by_mode": {
+      "personal": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0,
+        "per_class": {
+          "Transient": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Persistent": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Recurrent": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          }
+        },
+        "confusion_matrix": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "labels": [
+          "Transient",
+          "Persistent",
+          "Recurrent"
+        ],
+        "classification_report": {
+          "Transient": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          },
+          "Persistent": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          },
+          "Recurrent": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          }
+        }
+      },
+      "global_clip": {
+        "accuracy": 0.0,
+        "macro_f1": 0.0,
+        "weighted_f1": 0.0,
+        "per_class": {
+          "Transient": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "Persistent": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "Recurrent": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "labels": [
+          "Transient",
+          "Persistent",
+          "Recurrent"
+        ],
+        "classification_report": {
+          "Transient": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+          },
+          "Persistent": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+          },
+          "Recurrent": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+          },
+          "micro avg": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 3.0
+          },
+          "macro avg": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 3.0
+          },
+          "weighted avg": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 3.0
+          }
+        }
+      },
+      "global_prior": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0,
+        "per_class": {
+          "Transient": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Persistent": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "Recurrent": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          }
+        },
+        "confusion_matrix": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "labels": [
+          "Transient",
+          "Persistent",
+          "Recurrent"
+        ],
+        "classification_report": {
+          "Transient": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          },
+          "Persistent": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          },
+          "Recurrent": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 3.0
+          }
+        }
+      }
+    },
+    "n_rows": 9
+  },
+  "rules_vs_ml": {
+    "n_train": 84,
+    "n_test": 36,
+    "feature_names": [
+      "K",
+      "D_max",
+      "D_sum",
+      "D_mean",
+      "M_peak",
+      "M_mean",
+      "stab_mean",
+      "N_return",
+      "return_ratio",
+      "end_elevated"
+    ],
+    "rules": {
+      "accuracy": 0.9444444444444444,
+      "macro_f1": 0.94375
+    },
+    "ml": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "classification_report": {
+        "BaselineStable": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 9.0
+        },
+        "Persistent": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 9.0
+        },
+        "Recurrent": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 9.0
+        },
+        "Transient": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 9.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 36.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 36.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          9,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          9,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          9
+        ]
+      ],
+      "labels": [
+        "BaselineStable",
+        "Transient",
+        "Persistent",
+        "Recurrent"
+      ]
+    },
+    "model_path": "models/clip_rf.joblib"
+  }
+}

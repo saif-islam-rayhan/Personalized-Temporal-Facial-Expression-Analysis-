@@ -1,0 +1,24 @@
+# Overlay for real talking-face video (e.g. CREMA-D T/P/R clips).
+# Speech makes the deviation signal dip mid-expression; with the default 0.3 s merge gap
+# one sustained expression is split into several episodes and Persistent clips are
+# reported as Recurrent. These settings smooth over speech and require a longer return.
+#
+# Chosen by actor-split search over saved deviation series
+# (experiments/real_eval_tuned/RESULTS.md). Apply on top of a backend config, e.g.
+#   --overlay configs/fer_embedding.yaml  then  configs/real_video.yaml
+# Defaults stay unchanged so synthetic / FER-2013 T/P/R results are unaffected.
+
+deviation:
+  smooth:
+    method: moving_average
+    window_seconds: 1.1
+
+threshold:
+  k_std: 0.5
+
+segmentation:
+  min_duration_seconds: 0.8
+  merge_gap_seconds: 1.0
+  return:
+    lookahead_seconds: 2.0
+    sustain_seconds: 1.0

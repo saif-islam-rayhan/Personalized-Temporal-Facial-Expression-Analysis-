@@ -1,0 +1,4 @@
+clip_id,source,subject_id,video_path,planned_class,annotator_primary,annotator_secondary,gold_class,usable,status,notes
+custom_s01_transient_01,custom,s01,data/raw/custom/s01/transient_01.mp4,Transient,annA,,Transient,true,example,schema example only
+custom_s01_persistent_01,custom,s01,data/raw/custom/s01/persistent_01.mp4,Persistent,annA,,Persistent,true,example,schema example only
+custom_s01_recurrent_01,custom,s01,data/raw/custom/s01/recurrent_01.mp4,Recurrent,annA,,Recurrent,true,example,schema example only

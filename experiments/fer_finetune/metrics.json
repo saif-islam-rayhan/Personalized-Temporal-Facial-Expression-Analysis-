@@ -1,0 +1,71 @@
+{
+  "dataset": "FER-2013 (public)",
+  "pretrained_backbone": "torchvision ResNet18 ImageNet1K_V1",
+  "fine_tuned_on": "/home/md-rayhan/ptfea/data/raw/fer2013/train.csv.zip",
+  "n_loaded": 12000,
+  "n_train": 10200,
+  "n_val": 1800,
+  "final_val_acc": 0.48944444444444446,
+  "best_val_acc": 0.48944444444444446,
+  "final_train_acc": 0.5037254901493297,
+  "checkpoint": "/home/md-rayhan/ptfea/models/fer/resnet18_fer2013.pt",
+  "history": [
+    {
+      "stage": 1,
+      "epoch": 1,
+      "train_acc": 0.21009803921568626,
+      "val_acc": 0.26722222222222225,
+      "train_loss": 1.9942280975042606,
+      "val_loss": 1.9349256870481704
+    },
+    {
+      "stage": 1,
+      "epoch": 2,
+      "train_acc": 0.2538235293883903,
+      "val_acc": 0.2877777777777778,
+      "train_loss": 1.8812303423414043,
+      "val_loss": 1.898026656574673
+    },
+    {
+      "stage": 2,
+      "epoch": 1,
+      "train_acc": 0.31843137252564524,
+      "val_acc": 0.4061111111111111,
+      "train_loss": 1.7887290824628344,
+      "val_loss": 1.584861609141032
+    },
+    {
+      "stage": 2,
+      "epoch": 2,
+      "train_acc": 0.41549019610180576,
+      "val_acc": 0.44055555555555553,
+      "train_loss": 1.5050303842507156,
+      "val_loss": 1.5188915758662753
+    },
+    {
+      "stage": 2,
+      "epoch": 3,
+      "train_acc": 0.46068627450980393,
+      "val_acc": 0.45111111111111113,
+      "train_loss": 1.3598702977685366,
+      "val_loss": 1.4215768384933472
+    },
+    {
+      "stage": 2,
+      "epoch": 4,
+      "train_acc": 0.5037254901493297,
+      "val_acc": 0.48944444444444446,
+      "train_loss": 1.2430849741019454,
+      "val_loss": 1.3999778360790676
+    }
+  ],
+  "emotions": [
+    "Angry",
+    "Disgust",
+    "Fear",
+    "Happy",
+    "Sad",
+    "Surprise",
+    "Neutral"
+  ]
+}

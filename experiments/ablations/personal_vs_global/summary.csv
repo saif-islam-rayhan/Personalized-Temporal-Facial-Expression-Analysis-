@@ -1,0 +1,10 @@
+clip,mode,expect,pred,match,tau,K,D_max,stability,warnings
+smoke_transient.mp4,personal,Transient,Transient,1,6.4483499160173405,1,1.2,Unstable,
+smoke_transient.mp4,global_clip,Transient,BaselineStable,0,8.444212161111093,0,0.0,,Using global_clip baseline (all valid frames; ablation mode).
+smoke_transient.mp4,global_prior,Transient,Transient,1,11.606059941294877,1,1.2,Unstable,Using global prior baseline from experiments/ablations/personal_vs_global/global_prior.json
+smoke_persistent.mp4,personal,Persistent,Persistent,1,6.4483499160173405,1,5.7,Unstable,
+smoke_persistent.mp4,global_clip,Persistent,Transient,0,5.96001718349568,1,0.4,Unstable,Using global_clip baseline (all valid frames; ablation mode).|Baseline mouth-height feature high (0.263 > 0.22); calibration may include expression.
+smoke_persistent.mp4,global_prior,Persistent,Persistent,1,11.606059941294877,1,5.7,Unstable,Using global prior baseline from experiments/ablations/personal_vs_global/global_prior.json
+smoke_recurrent.mp4,personal,Recurrent,Recurrent,1,6.4483499160173405,2,1.3,Unstable,
+smoke_recurrent.mp4,global_clip,Recurrent,BaselineStable,0,6.905158038748649,0,0.0,,Using global_clip baseline (all valid frames; ablation mode).
+smoke_recurrent.mp4,global_prior,Recurrent,Recurrent,1,11.606059941294877,2,1.3,Unstable,Using global prior baseline from experiments/ablations/personal_vs_global/global_prior.json

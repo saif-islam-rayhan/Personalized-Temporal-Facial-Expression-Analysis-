@@ -1,0 +1,96 @@
+{
+  "n_train": 84,
+  "n_test": 36,
+  "feature_names": [
+    "K",
+    "D_max",
+    "D_sum",
+    "D_mean",
+    "M_peak",
+    "M_mean",
+    "stab_mean",
+    "N_return",
+    "return_ratio",
+    "end_elevated"
+  ],
+  "rules": {
+    "accuracy": 0.9444444444444444,
+    "macro_f1": 0.94375
+  },
+  "ml": {
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "classification_report": {
+      "BaselineStable": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 9.0
+      },
+      "Persistent": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 9.0
+      },
+      "Recurrent": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 9.0
+      },
+      "Transient": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 9.0
+      },
+      "accuracy": 1.0,
+      "macro avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 36.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 36.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        9,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        9,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        9,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        9
+      ]
+    ],
+    "labels": [
+      "BaselineStable",
+      "Transient",
+      "Persistent",
+      "Recurrent"
+    ]
+  },
+  "model_path": "models/clip_rf.joblib"
+}

@@ -1,0 +1,403 @@
+{
+  "schema_version": "1.1",
+  "clip_id": "a1001_persistent_happy",
+  "subject_id": null,
+  "video_path": "/home/md-rayhan/ptfea/data/raw/cremad_tpr/actor_1001/persistent_happy.mp4",
+  "fps": 15.0,
+  "n_frames": 181,
+  "class": "Persistent",
+  "stability_tag": "Unstable",
+  "baseline_mode": "personal",
+  "calibration": {
+    "start_s": 0.0,
+    "end_s": 6.933333333333334,
+    "n_frames": 104,
+    "mu_norm": 2.8752559311113175,
+    "mean_sigma": 0.025727048472008927,
+    "warnings": [
+      "Baseline temporal jitter high (mean \u0394=0.0561); consider a calmer calibration window."
+    ],
+    "tau": 5.515112808341661
+  },
+  "segments": [
+    {
+      "start_frame": 104,
+      "end_frame": 180,
+      "start_s": 6.933333333333334,
+      "end_s": 12.066666666666666,
+      "duration_s": 5.133333333333334,
+      "peak": 12.12238770159707,
+      "mean": 9.114376298876772,
+      "stability_std": 1.9443051830900666,
+      "returned_to_baseline": false,
+      "emotion": "Happy",
+      "emotion_confidence": 0.4892
+    }
+  ],
+  "aggregates": {
+    "K": 1,
+    "D_max": 5.133333333333334,
+    "D_sum": 5.133333333333334,
+    "M_peak": 12.12238770159707,
+    "N_return": 0,
+    "end_elevated": true
+  },
+  "params": {
+    "baseline": {
+      "mode": "personal",
+      "calibration_seconds": 6.93,
+      "window_mode": "leading_window",
+      "eps": 1e-06,
+      "min_sigma_abs": 0.001,
+      "min_sigma_ratio": 0.02,
+      "global_prior_path": null,
+      "quality": {
+        "warn_high_mean_std": true,
+        "min_neutral_prob": 0.5,
+        "min_valid_ratio": 0.7,
+        "max_mean_sigma_to_mu": 2.0,
+        "mouth_height_dim": 1,
+        "max_mean_mouth_height": 0.22,
+        "max_feature_temporal_std": 0.05
+      }
+    },
+    "deviation": {
+      "metric": "zscore_l2",
+      "smooth": {
+        "method": "moving_average",
+        "window_seconds": 1.1
+      }
+    },
+    "threshold": {
+      "method": "percentile_std",
+      "percentile": 95,
+      "k_std": 0.5
+    },
+    "segmentation": {
+      "exclude_calibration": true,
+      "min_duration_seconds": 0.8,
+      "merge_gap_seconds": 1.0,
+      "return": {
+        "lookahead_seconds": 2.0,
+        "sustain_seconds": 1.0
+      }
+    },
+    "taxonomy": {
+      "backend": "rules",
+      "ml_model_path": "models/clip_rf.joblib",
+      "T_short": 1.5,
+      "T_long": 3.0,
+      "K_rec": 2,
+      "classes": [
+        "Transient",
+        "Persistent",
+        "Recurrent",
+        "BaselineStable"
+      ]
+    },
+    "face_gates": {
+      "enabled": true,
+      "max_yaw": 0.45,
+      "max_roll": 0.35,
+      "max_pitch": 0.55,
+      "max_landmark_jump": 0.08
+    }
+  },
+  "warnings": [
+    "Baseline temporal jitter high (mean \u0394=0.0561); consider a calmer calibration window."
+  ],
+  "emotion": {
+    "labels": [
+      "Angry",
+      "Disgust",
+      "Fear",
+      "Happy",
+      "Sad",
+      "Surprise",
+      "Neutral"
+    ],
+    "baseline_emotion": "Angry",
+    "baseline_confidence": 0.3635,
+    "baseline_distribution": {
+      "Angry": 0.3635,
+      "Disgust": 0.0389,
+      "Fear": 0.0562,
+      "Happy": 0.108,
+      "Sad": 0.0766,
+      "Surprise": 0.0209,
+      "Neutral": 0.3359
+    },
+    "segments": [
+      {
+        "start_s": 6.933333333333334,
+        "end_s": 12.066666666666666,
+        "emotion": "Happy",
+        "confidence": 0.4892
+      }
+    ],
+    "sequence": [
+      "Angry",
+      "Happy"
+    ],
+    "sequence_text": "Angry \u2192 Happy",
+    "overall_distribution": {
+      "Angry": 0.2649,
+      "Disgust": 0.0409,
+      "Fear": 0.0805,
+      "Happy": 0.2702,
+      "Sad": 0.0623,
+      "Surprise": 0.0261,
+      "Neutral": 0.2552
+    },
+    "track": [
+      {
+        "t": 0.0,
+        "emotion": "Angry",
+        "confidence": 0.3675
+      },
+      {
+        "t": 1.0,
+        "emotion": "Neutral",
+        "confidence": 0.4504
+      },
+      {
+        "t": 2.0,
+        "emotion": "Neutral",
+        "confidence": 0.3412
+      },
+      {
+        "t": 3.0,
+        "emotion": "Angry",
+        "confidence": 0.4777
+      },
+      {
+        "t": 4.0,
+        "emotion": "Neutral",
+        "confidence": 0.4527
+      },
+      {
+        "t": 5.0,
+        "emotion": "Angry",
+        "confidence": 0.4361
+      },
+      {
+        "t": 6.0,
+        "emotion": "Angry",
+        "confidence": 0.5144
+      },
+      {
+        "t": 7.0,
+        "emotion": "Happy",
+        "confidence": 0.2784
+      },
+      {
+        "t": 8.0,
+        "emotion": "Happy",
+        "confidence": 0.5091
+      },
+      {
+        "t": 9.0,
+        "emotion": "Happy",
+        "confidence": 0.5253
+      },
+      {
+        "t": 10.0,
+        "emotion": "Happy",
+        "confidence": 0.6461
+      },
+      {
+        "t": 11.0,
+        "emotion": "Happy",
+        "confidence": 0.488
+      },
+      {
+        "t": 12.0,
+        "emotion": "Happy",
+        "confidence": 0.8166
+      }
+    ]
+  },
+  "deviation_series": [
+    4.2616,
+    4.3397,
+    4.4689,
+    4.6347,
+    4.8203,
+    4.9711,
+    5.1081,
+    5.1399,
+    5.1436,
+    5.3077,
+    5.4474,
+    5.5175,
+    5.5473,
+    5.2804,
+    4.9395,
+    4.797,
+    4.7668,
+    4.6908,
+    4.6564,
+    4.5679,
+    4.4426,
+    4.3083,
+    4.1995,
+    4.0932,
+    4.0175,
+    3.946,
+    3.6537,
+    3.4278,
+    3.2759,
+    3.1754,
+    3.098,
+    3.2984,
+    3.4868,
+    3.4499,
+    3.3305,
+    3.2591,
+    3.1957,
+    3.1477,
+    3.0969,
+    3.044,
+    3.0396,
+    3.0954,
+    3.0905,
+    3.1776,
+    3.2386,
+    3.447,
+    3.569,
+    3.7126,
+    3.4564,
+    3.1874,
+    3.177,
+    3.3335,
+    3.4277,
+    3.5274,
+    3.5885,
+    3.6402,
+    3.705,
+    3.7472,
+    3.809,
+    3.9539,
+    3.9412,
+    3.9673,
+    3.8662,
+    3.8608,
+    3.8271,
+    3.8398,
+    3.8693,
+    3.8379,
+    3.7403,
+    3.6721,
+    3.5513,
+    3.4305,
+    3.4272,
+    3.4629,
+    3.5327,
+    3.5899,
+    3.4815,
+    3.4325,
+    3.3692,
+    3.3623,
+    3.3991,
+    3.381,
+    3.3318,
+    3.3113,
+    3.3028,
+    3.2796,
+    3.2644,
+    3.3262,
+    3.3872,
+    3.3168,
+    3.1619,
+    2.9222,
+    2.6853,
+    2.6235,
+    2.6408,
+    2.6911,
+    2.7166,
+    2.7221,
+    2.8043,
+    3.2846,
+    3.8424,
+    4.3173,
+    4.7276,
+    5.158,
+    5.5807,
+    5.9589,
+    6.3371,
+    6.8618,
+    7.5299,
+    8.1427,
+    8.6724,
+    9.1663,
+    9.6349,
+    10.0719,
+    10.4594,
+    10.8184,
+    10.8042,
+    10.6806,
+    10.6275,
+    10.6278,
+    10.9106,
+    10.9866,
+    11.1947,
+    11.426,
+    11.5265,
+    11.5522,
+    11.617,
+    11.7148,
+    11.803,
+    11.8393,
+    11.8768,
+    11.9594,
+    12.0651,
+    12.1224,
+    12.0491,
+    11.9779,
+    11.9256,
+    11.523,
+    11.2918,
+    10.9912,
+    10.6778,
+    10.3828,
+    10.0436,
+    9.7117,
+    9.4047,
+    9.1352,
+    9.0573,
+    8.8981,
+    8.7338,
+    8.5723,
+    8.5222,
+    8.5901,
+    8.5284,
+    8.4368,
+    8.3689,
+    8.4278,
+    8.3836,
+    8.3093,
+    8.2682,
+    8.2202,
+    8.1677,
+    8.1715,
+    8.0884,
+    7.8512,
+    7.6849,
+    7.516,
+    7.3719,
+    7.1692,
+    6.9882,
+    6.9348,
+    6.8911,
+    6.8449,
+    6.6809,
+    6.626,
+    6.606,
+    6.5627,
+    6.5378,
+    6.5311,
+    6.4852,
+    6.5215,
+    6.5755
+  ]
+}

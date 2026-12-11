@@ -1,0 +1,2 @@
+start_frame,end_frame,start_s,end_s,duration_s,peak,mean,stability_std,returned_to_baseline
+148,153,9.866666666666667,10.266666666666667,0.4,4.161479120751266,3.924989037067311,0.2027871461092964,True

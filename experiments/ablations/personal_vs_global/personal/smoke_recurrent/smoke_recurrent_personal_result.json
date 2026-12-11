@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "clip_id": "smoke_recurrent_personal",
+  "subject_id": null,
+  "video_path": "data/raw/smoke/smoke_recurrent.mp4",
+  "fps": 10.0,
+  "n_frames": 160,
+  "class": "Recurrent",
+  "stability_tag": "Unstable",
+  "baseline_mode": "personal",
+  "calibration": {
+    "start_s": 0.0,
+    "end_s": 8.0,
+    "n_frames": 80,
+    "mu_norm": 1.9946588792235689,
+    "mean_sigma": 0.005513566194408976,
+    "warnings": [],
+    "tau": 6.4483499160173405
+  },
+  "segments": [
+    {
+      "start_frame": 88,
+      "end_frame": 99,
+      "start_s": 8.8,
+      "end_s": 10.0,
+      "duration_s": 1.2,
+      "peak": 217.16359509084558,
+      "mean": 145.42765662520276,
+      "stability_std": 67.0125086058179,
+      "returned_to_baseline": true
+    },
+    {
+      "start_frame": 118,
+      "end_frame": 130,
+      "start_s": 11.8,
+      "end_s": 13.1,
+      "duration_s": 1.3,
+      "peak": 217.124521931433,
+      "mean": 150.9581605400843,
+      "stability_std": 67.12210169905504,
+      "returned_to_baseline": true
+    }
+  ],
+  "aggregates": {
+    "K": 2,
+    "D_max": 1.3,
+    "D_sum": 2.5,
+    "M_peak": 217.16359509084558,
+    "N_return": 2,
+    "end_elevated": false
+  },
+  "params": {
+    "baseline": {
+      "mode": "personal",
+      "calibration_seconds": 8.0,
+      "window_mode": "leading_window",
+      "eps": 1e-06,
+      "min_sigma_abs": 0.001,
+      "min_sigma_ratio": 0.02,
+      "global_prior_path": "experiments/ablations/personal_vs_global/global_prior.json",
+      "quality": {
+        "warn_high_mean_std": true,
+        "min_neutral_prob": 0.5,
+        "min_valid_ratio": 0.7,
+        "max_mean_sigma_to_mu": 2.0,
+        "mouth_height_dim": 1,
+        "max_mean_mouth_height": 0.22,
+        "max_feature_temporal_std": 0.05
+      }
+    },
+    "deviation": {
+      "metric": "zscore_l2",
+      "smooth": {
+        "method": "moving_average",
+        "window_seconds": 0.5
+      }
+    },
+    "threshold": {
+      "method": "percentile_std",
+      "percentile": 95,
+      "k_std": 1.0
+    },
+    "segmentation": {
+      "min_duration_seconds": 0.4,
+      "merge_gap_seconds": 0.3,
+      "return": {
+        "lookahead_seconds": 2.0,
+        "sustain_seconds": 0.3
+      }
+    },
+    "taxonomy": {
+      "backend": "rules",
+      "ml_model_path": "models/clip_rf.joblib",
+      "T_short": 1.5,
+      "T_long": 3.0,
+      "K_rec": 2,
+      "classes": [
+        "Transient",
+        "Persistent",
+        "Recurrent",
+        "BaselineStable"
+      ]
+    },
+    "face_gates": {
+      "enabled": true,
+      "max_yaw": 0.45,
+      "max_roll": 0.35,
+      "max_pitch": 0.55,
+      "max_landmark_jump": 0.08
+    }
+  },
+  "warnings": []
+}

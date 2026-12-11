@@ -1,0 +1,1223 @@
+{
+  "protocol": "leave-one-actor-out; every number is on unseen actors",
+  "runs": {
+    "ExtraTrees | fer (deviation + emotion-rise)": {
+      "accuracy": 0.75,
+      "macro_f1": 0.7236,
+      "confusion_matrix": [
+        [
+          23,
+          0,
+          8,
+          5
+        ],
+        [
+          2,
+          31,
+          0,
+          3
+        ],
+        [
+          5,
+          0,
+          27,
+          4
+        ],
+        [
+          2,
+          1,
+          0,
+          9
+        ]
+      ],
+      "per_actor_accuracy": {
+        "1001": 0.7,
+        "1002": 1.0,
+        "1003": 0.7,
+        "1004": 0.8,
+        "1005": 0.9,
+        "1006": 1.0,
+        "1007": 0.6,
+        "1008": 0.4,
+        "1009": 1.0,
+        "1010": 0.7,
+        "1011": 0.6,
+        "1012": 0.6
+      },
+      "n_features": 234,
+      "errors": [
+        {
+          "clip": "a1001_baselinestable_neutral",
+          "true": "BaselineStable",
+          "pred": "Persistent"
+        },
+        {
+          "clip": "a1001_transient_angry",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1001_transient_disgust",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1003_transient_angry",
+          "true": "Transient",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1003_recurrent_angry",
+          "true": "Recurrent",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1003_recurrent_disgust",
+          "true": "Recurrent",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1004_transient_angry",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1004_transient_disgust",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1005_baselinestable_neutral",
+          "true": "BaselineStable",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1007_baselinestable_neutral",
+          "true": "BaselineStable",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1007_recurrent_happy",
+          "true": "Recurrent",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1007_persistent_angry",
+          "true": "Persistent",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1007_recurrent_angry",
+          "true": "Recurrent",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1008_transient_angry",
+          "true": "Transient",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1008_persistent_angry",
+          "true": "Persistent",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1008_recurrent_angry",
+          "true": "Recurrent",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1008_transient_disgust",
+          "true": "Transient",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1008_persistent_disgust",
+          "true": "Persistent",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1008_recurrent_disgust",
+          "true": "Recurrent",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1010_transient_happy",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1010_transient_angry",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1010_transient_disgust",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1011_recurrent_happy",
+          "true": "Recurrent",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1011_transient_angry",
+          "true": "Transient",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1011_persistent_angry",
+          "true": "Persistent",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1011_transient_disgust",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1012_transient_angry",
+          "true": "Transient",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1012_persistent_angry",
+          "true": "Persistent",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1012_recurrent_angry",
+          "true": "Recurrent",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1012_recurrent_disgust",
+          "true": "Recurrent",
+          "pred": "Transient"
+        }
+      ]
+    },
+    "RandomForest | fer (deviation + emotion-rise)": {
+      "accuracy": 0.7,
+      "macro_f1": 0.6688,
+      "confusion_matrix": [
+        [
+          21,
+          0,
+          9,
+          6
+        ],
+        [
+          1,
+          32,
+          0,
+          3
+        ],
+        [
+          6,
+          2,
+          23,
+          5
+        ],
+        [
+          2,
+          1,
+          1,
+          8
+        ]
+      ],
+      "per_actor_accuracy": {
+        "1001": 0.7,
+        "1002": 1.0,
+        "1003": 0.7,
+        "1004": 0.6,
+        "1005": 0.7,
+        "1006": 1.0,
+        "1007": 0.5,
+        "1008": 0.3,
+        "1009": 0.9,
+        "1010": 0.6,
+        "1011": 0.8,
+        "1012": 0.6
+      },
+      "n_features": 234,
+      "errors": [
+        {
+          "clip": "a1001_baselinestable_neutral",
+          "true": "BaselineStable",
+          "pred": "Persistent"
+        },
+        {
+          "clip": "a1001_transient_angry",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1001_transient_disgust",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1003_transient_angry",
+          "true": "Transient",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1003_recurrent_angry",
+          "true": "Recurrent",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1003_recurrent_disgust",
+          "true": "Recurrent",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1004_baselinestable_neutral",
+          "true": "BaselineStable",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1004_transient_happy",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1004_transient_angry",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1004_transient_disgust",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1005_baselinestable_neutral",
+          "true": "BaselineStable",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1005_recurrent_happy",
+          "true": "Recurrent",
+          "pred": "Persistent"
+        },
+        {
+          "clip": "a1005_recurrent_angry",
+          "true": "Recurrent",
+          "pred": "Persistent"
+        },
+        {
+          "clip": "a1007_baselinestable_neutral",
+          "true": "BaselineStable",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1007_recurrent_happy",
+          "true": "Recurrent",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1007_persistent_angry",
+          "true": "Persistent",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1007_recurrent_angry",
+          "true": "Recurrent",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1007_recurrent_disgust",
+          "true": "Recurrent",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1008_transient_happy",
+          "true": "Transient",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1008_transient_angry",
+          "true": "Transient",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1008_persistent_angry",
+          "true": "Persistent",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1008_recurrent_angry",
+          "true": "Recurrent",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1008_transient_disgust",
+          "true": "Transient",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1008_persistent_disgust",
+          "true": "Persistent",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1008_recurrent_disgust",
+          "true": "Recurrent",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1009_recurrent_angry",
+          "true": "Recurrent",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1010_transient_happy",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1010_transient_angry",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1010_recurrent_angry",
+          "true": "Recurrent",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1010_transient_disgust",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1011_transient_angry",
+          "true": "Transient",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1011_transient_disgust",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1012_transient_angry",
+          "true": "Transient",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1012_persistent_angry",
+          "true": "Persistent",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1012_recurrent_angry",
+          "true": "Recurrent",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1012_recurrent_disgust",
+          "true": "Recurrent",
+          "pred": "Transient"
+        }
+      ]
+    },
+    "LogReg | fer (deviation + emotion-rise)": {
+      "accuracy": 0.7333,
+      "macro_f1": 0.6873,
+      "confusion_matrix": [
+        [
+          25,
+          0,
+          7,
+          4
+        ],
+        [
+          2,
+          32,
+          0,
+          2
+        ],
+        [
+          6,
+          1,
+          25,
+          4
+        ],
+        [
+          3,
+          2,
+          1,
+          6
+        ]
+      ],
+      "per_actor_accuracy": {
+        "1001": 0.6,
+        "1002": 1.0,
+        "1003": 0.8,
+        "1004": 0.7,
+        "1005": 0.9,
+        "1006": 1.0,
+        "1007": 0.5,
+        "1008": 0.5,
+        "1009": 1.0,
+        "1010": 0.6,
+        "1011": 0.6,
+        "1012": 0.6
+      },
+      "n_features": 234,
+      "errors": [
+        {
+          "clip": "a1001_baselinestable_neutral",
+          "true": "BaselineStable",
+          "pred": "Persistent"
+        },
+        {
+          "clip": "a1001_transient_angry",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1001_recurrent_angry",
+          "true": "Recurrent",
+          "pred": "Persistent"
+        },
+        {
+          "clip": "a1001_transient_disgust",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1003_recurrent_angry",
+          "true": "Recurrent",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1003_recurrent_disgust",
+          "true": "Recurrent",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1004_baselinestable_neutral",
+          "true": "BaselineStable",
+          "pred": "Persistent"
+        },
+        {
+          "clip": "a1004_transient_angry",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1004_transient_disgust",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1005_baselinestable_neutral",
+          "true": "BaselineStable",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1007_baselinestable_neutral",
+          "true": "BaselineStable",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1007_recurrent_happy",
+          "true": "Recurrent",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1007_persistent_angry",
+          "true": "Persistent",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1007_recurrent_angry",
+          "true": "Recurrent",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1007_recurrent_disgust",
+          "true": "Recurrent",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1008_baselinestable_neutral",
+          "true": "BaselineStable",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1008_transient_angry",
+          "true": "Transient",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1008_persistent_angry",
+          "true": "Persistent",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1008_transient_disgust",
+          "true": "Transient",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1008_recurrent_disgust",
+          "true": "Recurrent",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1010_baselinestable_neutral",
+          "true": "BaselineStable",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1010_transient_happy",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1010_transient_angry",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1010_transient_disgust",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1011_recurrent_happy",
+          "true": "Recurrent",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1011_transient_angry",
+          "true": "Transient",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1011_persistent_angry",
+          "true": "Persistent",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1011_recurrent_angry",
+          "true": "Recurrent",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1012_transient_angry",
+          "true": "Transient",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1012_persistent_angry",
+          "true": "Persistent",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1012_recurrent_angry",
+          "true": "Recurrent",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1012_recurrent_disgust",
+          "true": "Recurrent",
+          "pred": "Transient"
+        }
+      ]
+    },
+    "ExtraTrees | fer + landmarks": {
+      "accuracy": 0.775,
+      "macro_f1": 0.7532,
+      "confusion_matrix": [
+        [
+          24,
+          0,
+          6,
+          6
+        ],
+        [
+          1,
+          33,
+          2,
+          0
+        ],
+        [
+          7,
+          0,
+          27,
+          2
+        ],
+        [
+          2,
+          0,
+          1,
+          9
+        ]
+      ],
+      "per_actor_accuracy": {
+        "1001": 0.7,
+        "1002": 1.0,
+        "1003": 0.6,
+        "1004": 0.6,
+        "1005": 0.9,
+        "1006": 1.0,
+        "1007": 0.7,
+        "1008": 0.9,
+        "1009": 1.0,
+        "1010": 0.7,
+        "1011": 0.5,
+        "1012": 0.7
+      },
+      "n_features": 351,
+      "errors": [
+        {
+          "clip": "a1001_transient_angry",
+          "true": "Transient",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1001_recurrent_angry",
+          "true": "Recurrent",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1001_transient_disgust",
+          "true": "Transient",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1003_transient_happy",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1003_transient_angry",
+          "true": "Transient",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1003_recurrent_angry",
+          "true": "Recurrent",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1003_recurrent_disgust",
+          "true": "Recurrent",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1004_baselinestable_neutral",
+          "true": "BaselineStable",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1004_transient_happy",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1004_transient_angry",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1004_transient_disgust",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1005_baselinestable_neutral",
+          "true": "BaselineStable",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1007_baselinestable_neutral",
+          "true": "BaselineStable",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1007_persistent_angry",
+          "true": "Persistent",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1007_recurrent_angry",
+          "true": "Recurrent",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1008_transient_disgust",
+          "true": "Transient",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1010_transient_happy",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1010_transient_angry",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1010_persistent_angry",
+          "true": "Persistent",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1011_recurrent_happy",
+          "true": "Recurrent",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1011_transient_angry",
+          "true": "Transient",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1011_recurrent_angry",
+          "true": "Recurrent",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1011_persistent_disgust",
+          "true": "Persistent",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1011_recurrent_disgust",
+          "true": "Recurrent",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1012_transient_angry",
+          "true": "Transient",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1012_recurrent_angry",
+          "true": "Recurrent",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1012_recurrent_disgust",
+          "true": "Recurrent",
+          "pred": "Transient"
+        }
+      ]
+    },
+    "RandomForest | fer + landmarks": {
+      "accuracy": 0.75,
+      "macro_f1": 0.7212,
+      "confusion_matrix": [
+        [
+          20,
+          0,
+          9,
+          7
+        ],
+        [
+          1,
+          33,
+          2,
+          0
+        ],
+        [
+          3,
+          0,
+          28,
+          5
+        ],
+        [
+          1,
+          0,
+          2,
+          9
+        ]
+      ],
+      "per_actor_accuracy": {
+        "1001": 0.8,
+        "1002": 1.0,
+        "1003": 0.6,
+        "1004": 0.6,
+        "1005": 0.9,
+        "1006": 1.0,
+        "1007": 0.5,
+        "1008": 0.7,
+        "1009": 1.0,
+        "1010": 0.7,
+        "1011": 0.5,
+        "1012": 0.7
+      },
+      "n_features": 351,
+      "errors": [
+        {
+          "clip": "a1001_transient_angry",
+          "true": "Transient",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1001_recurrent_angry",
+          "true": "Recurrent",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1003_transient_happy",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1003_transient_angry",
+          "true": "Transient",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1003_recurrent_angry",
+          "true": "Recurrent",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1003_recurrent_disgust",
+          "true": "Recurrent",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1004_baselinestable_neutral",
+          "true": "BaselineStable",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1004_transient_happy",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1004_transient_angry",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1004_transient_disgust",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1005_baselinestable_neutral",
+          "true": "BaselineStable",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1007_baselinestable_neutral",
+          "true": "BaselineStable",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1007_transient_happy",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1007_transient_angry",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1007_persistent_angry",
+          "true": "Persistent",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1007_transient_disgust",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1008_transient_happy",
+          "true": "Transient",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1008_transient_angry",
+          "true": "Transient",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1008_transient_disgust",
+          "true": "Transient",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1010_transient_happy",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1010_transient_angry",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1010_persistent_angry",
+          "true": "Persistent",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1011_recurrent_happy",
+          "true": "Recurrent",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1011_transient_angry",
+          "true": "Transient",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1011_recurrent_angry",
+          "true": "Recurrent",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1011_persistent_disgust",
+          "true": "Persistent",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1011_recurrent_disgust",
+          "true": "Recurrent",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1012_transient_angry",
+          "true": "Transient",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1012_recurrent_angry",
+          "true": "Recurrent",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1012_recurrent_disgust",
+          "true": "Recurrent",
+          "pred": "Transient"
+        }
+      ]
+    },
+    "LogReg | fer + landmarks": {
+      "accuracy": 0.7333,
+      "macro_f1": 0.7167,
+      "confusion_matrix": [
+        [
+          18,
+          0,
+          15,
+          3
+        ],
+        [
+          1,
+          35,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          26,
+          4
+        ],
+        [
+          2,
+          0,
+          1,
+          9
+        ]
+      ],
+      "per_actor_accuracy": {
+        "1001": 0.8,
+        "1002": 0.8,
+        "1003": 0.5,
+        "1004": 0.6,
+        "1005": 0.7,
+        "1006": 1.0,
+        "1007": 0.5,
+        "1008": 0.9,
+        "1009": 1.0,
+        "1010": 0.7,
+        "1011": 0.6,
+        "1012": 0.7
+      },
+      "n_features": 351,
+      "errors": [
+        {
+          "clip": "a1001_transient_angry",
+          "true": "Transient",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1001_recurrent_angry",
+          "true": "Recurrent",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1002_transient_happy",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1002_transient_disgust",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1003_transient_happy",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1003_transient_angry",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1003_recurrent_angry",
+          "true": "Recurrent",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1003_transient_disgust",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1003_recurrent_disgust",
+          "true": "Recurrent",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1004_baselinestable_neutral",
+          "true": "BaselineStable",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1004_transient_happy",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1004_transient_angry",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1004_transient_disgust",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1005_baselinestable_neutral",
+          "true": "BaselineStable",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1005_transient_happy",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1005_transient_disgust",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1007_baselinestable_neutral",
+          "true": "BaselineStable",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1007_persistent_angry",
+          "true": "Persistent",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1007_recurrent_angry",
+          "true": "Recurrent",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1007_transient_disgust",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1007_recurrent_disgust",
+          "true": "Recurrent",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1008_transient_happy",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1010_transient_happy",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1010_transient_angry",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1010_transient_disgust",
+          "true": "Transient",
+          "pred": "Recurrent"
+        },
+        {
+          "clip": "a1011_recurrent_happy",
+          "true": "Recurrent",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1011_transient_angry",
+          "true": "Transient",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1011_recurrent_angry",
+          "true": "Recurrent",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1011_recurrent_disgust",
+          "true": "Recurrent",
+          "pred": "Transient"
+        },
+        {
+          "clip": "a1012_transient_angry",
+          "true": "Transient",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1012_recurrent_angry",
+          "true": "Recurrent",
+          "pred": "BaselineStable"
+        },
+        {
+          "clip": "a1012_recurrent_disgust",
+          "true": "Recurrent",
+          "pred": "Transient"
+        }
+      ]
+    }
+  },
+  "best": "ExtraTrees | fer + landmarks"
+}

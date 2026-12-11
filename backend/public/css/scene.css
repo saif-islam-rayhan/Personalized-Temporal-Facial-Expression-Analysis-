@@ -1,0 +1,79 @@
+/* PTFEA 3D scene + HUD (shared by landing, login, admin) */
+[data-ptfea-scene], .x-hero-scene, .x-modal-scene, .login-scene, .a-banner-scene { position: relative; overflow: hidden; }
+.ptfea-canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; outline: none; }
+.scene-fallback {
+  background:
+    radial-gradient(40% 50% at 30% 50%, rgba(46,196,182,.22), transparent 70%),
+    radial-gradient(35% 45% at 75% 55%, rgba(231,215,184,.14), transparent 70%);
+}
+
+.ptfea-hud { position: absolute; inset: 0; pointer-events: none; font-family: var(--font-body, system-ui); color: #e8f2f7; }
+.hud-stages {
+  position: absolute; left: calc(var(--hud-left, 0%) + 1.2rem); right: 1.4rem; top: 5.6rem; margin: 0; padding: 0; list-style: none;
+  display: flex; flex-wrap: wrap; gap: .35rem;
+}
+.hud-stages li {
+  display: flex; align-items: center; gap: .55rem; font-size: .8rem; color: #9bb4c4;
+  padding: .32rem .7rem .32rem .38rem; border-radius: 999px; border: 1px solid transparent;
+  transition: all .35s ease; opacity: .6;
+}
+.hud-stages li span {
+  display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%;
+  font-size: .68rem; font-weight: 700; border: 1px solid rgba(155,180,196,.3);
+}
+.hud-stages li.on { opacity: 1; color: #fff; border-color: rgba(46,196,182,.45); background: rgba(46,196,182,.12); }
+.hud-stages li.on span { background: #2ec4b6; color: #07131f; border-color: #2ec4b6; }
+.hud-caption {
+  position: absolute; left: calc(var(--hud-left, 0%) + 1.2rem); top: 8.6rem; max-width: 24rem; margin: 0;
+  font-size: .82rem; line-height: 1.45; color: #c7d9e3; text-align: left;
+  padding: .7rem .85rem; border-radius: 12px; background: rgba(7,19,31,.55); border: 1px solid rgba(214,232,242,.1);
+  backdrop-filter: blur(6px);
+}
+.hud-read {
+  position: absolute; right: 1.4rem; bottom: 1.6rem; display: grid; grid-template-columns: repeat(4, auto); gap: .4rem;
+}
+.hud-read > div {
+  padding: .5rem .75rem; border-radius: 12px; background: rgba(7,19,31,.6); border: 1px solid rgba(214,232,242,.1);
+  backdrop-filter: blur(6px); min-width: 5.6rem;
+}
+.hud-read small { display: block; font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: #9bb4c4; }
+.hud-read b { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.hud-class {
+  --cls: #2ec4b6;
+  position: absolute; right: 1.4rem; bottom: 5.6rem; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; justify-content: flex-end;
+  padding: .55rem 1rem; border-radius: 999px; background: rgba(7,19,31,.7); border: 1px solid color-mix(in srgb, var(--cls) 55%, transparent);
+  font-weight: 700; font-size: .95rem; transition: all .4s ease; max-width: 26rem;
+}
+.hud-class em { font-style: normal; font-weight: 500; color: #9bb4c4; font-size: .8rem; }
+.hud-dot { width: .7rem; height: .7rem; border-radius: 50%; background: var(--cls); box-shadow: 0 0 0 0 var(--cls); animation: hudPulse 1.6s infinite; }
+.hud-class.final { background: color-mix(in srgb, var(--cls) 22%, rgba(7,19,31,.8)); transform: scale(1.04); }
+@keyframes hudPulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--cls) 70%, transparent); } 100% { box-shadow: 0 0 0 12px transparent; } }
+
+/* compact layouts */
+.hud-banner .hud-read, .hud-portrait .hud-read { right: 1rem; bottom: 1rem; }
+.hud-banner .hud-class, .hud-portrait .hud-class { right: 1rem; bottom: 4.6rem; font-size: .85rem; }
+.hud-portrait .hud-read { left: 1rem; grid-template-columns: repeat(4, 1fr); }
+.hud-portrait .hud-read > div { min-width: 0; }
+.hud-portrait .hud-class { left: 50%; right: auto; transform: translateX(-50%); white-space: nowrap; }
+.hud-portrait .hud-class.final { transform: translateX(-50%) scale(1.04); }
+
+@media (max-width: 900px) {
+  .hud-stages { top: auto; bottom: 9.4rem; right: .8rem; left: .8rem; grid-auto-flow: column; overflow-x: auto; }
+  .hud-stages li { font-size: 0; padding: .2rem; } .hud-stages li span { font-size: .66rem; }
+  .hud-stages li.on { font-size: .75rem; padding-right: .6rem; transform: none; }
+  .hud-caption { display: none; }
+  .hud-stages { top: auto; }
+  .hud-read { left: .8rem; right: .8rem; bottom: .8rem; grid-template-columns: repeat(4, 1fr); }
+  .hud-read > div { min-width: 0; padding: .4rem .5rem; }
+  .hud-class { right: .8rem; bottom: 4.4rem; }
+}
+@media (prefers-reduced-motion: reduce) { .hud-dot { animation: none; } .hud-stages li { transition: none; } }
+.hud-portrait .hud-read { display: none; }
+.hud-portrait .hud-class { bottom: 1.2rem; }
+
+/* card views: only what belongs to that step */
+.ptfea-hud[data-view="video"] .hud-read,
+.ptfea-hud[data-view="face"] .hud-read,
+.ptfea-hud[data-view="features"] .hud-read,
+.ptfea-hud[data-view="baseline"] .hud-read { display: none; }
+.ptfea-hud[data-view="pattern"] .hud-stages { display: none; }

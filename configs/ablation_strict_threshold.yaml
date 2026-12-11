@@ -1,0 +1,4 @@
+# Overlay: stricter person-specific threshold
+threshold:
+  percentile: 98
+  k_std: 1.5

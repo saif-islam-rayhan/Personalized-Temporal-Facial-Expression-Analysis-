@@ -1,0 +1,3783 @@
+{
+  "manifest": "/home/md-rayhan/ptfea/data/raw/cremad_tpr/manifest.json",
+  "overlay": "configs/real_video.yaml",
+  "backends": {
+    "fer": {
+      "tpr": {
+        "n": 120,
+        "accuracy": 0.675,
+        "macro_f1": 0.6686,
+        "per_class": {
+          "Transient": {
+            "precision": 0.611,
+            "recall": 0.611,
+            "f1": 0.611,
+            "n": 36
+          },
+          "Persistent": {
+            "precision": 0.929,
+            "recall": 0.722,
+            "f1": 0.813,
+            "n": 36
+          },
+          "Recurrent": {
+            "precision": 0.578,
+            "recall": 0.722,
+            "f1": 0.642,
+            "n": 36
+          },
+          "BaselineStable": {
+            "precision": 0.636,
+            "recall": 0.583,
+            "f1": 0.609,
+            "n": 12
+          }
+        },
+        "confusion_matrix": [
+          [
+            22,
+            0,
+            12,
+            2
+          ],
+          [
+            2,
+            26,
+            7,
+            1
+          ],
+          [
+            9,
+            0,
+            26,
+            1
+          ],
+          [
+            3,
+            2,
+            0,
+            7
+          ]
+        ],
+        "labels": [
+          "Transient",
+          "Persistent",
+          "Recurrent",
+          "BaselineStable"
+        ]
+      },
+      "emotion_label_accuracy": 0.4327,
+      "emotion_label_n": 104,
+      "baseline_neutral_rate": 0.6667,
+      "seconds": 432.7,
+      "rows": [
+        {
+          "clip": "data/raw/cremad_tpr/actor_1001/baselinestable_neutral.mp4",
+          "actor": "1001",
+          "emotion": null,
+          "expect": "BaselineStable",
+          "pred": "Persistent",
+          "correct": false,
+          "sequence": "Angry \u2192 Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Angry"
+          ],
+          "emotion_correct": null,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1001/transient_happy.mp4",
+          "actor": "1001",
+          "emotion": "happy",
+          "expect": "Transient",
+          "pred": "Recurrent",
+          "correct": false,
+          "sequence": "Angry \u2192 Happy \u2192 Angry \u2192 Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Happy",
+            "Angry"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1001/persistent_happy.mp4",
+          "actor": "1001",
+          "emotion": "happy",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Angry \u2192 Happy",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1001/recurrent_happy.mp4",
+          "actor": "1001",
+          "emotion": "happy",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Angry \u2192 Happy \u2192 Angry \u2192 Happy",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Happy",
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1001/transient_angry.mp4",
+          "actor": "1001",
+          "emotion": "angry",
+          "expect": "Transient",
+          "pred": "Recurrent",
+          "correct": false,
+          "sequence": "Angry \u2192 Angry \u2192 Angry \u2192 Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Angry",
+            "Angry"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1001/persistent_angry.mp4",
+          "actor": "1001",
+          "emotion": "angry",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Angry \u2192 Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Angry"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1001/recurrent_angry.mp4",
+          "actor": "1001",
+          "emotion": "angry",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Angry \u2192 Angry \u2192 Angry \u2192 Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Angry",
+            "Angry"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1001/transient_disgust.mp4",
+          "actor": "1001",
+          "emotion": "disgust",
+          "expect": "Transient",
+          "pred": "Recurrent",
+          "correct": false,
+          "sequence": "Angry \u2192 Angry \u2192 Angry \u2192 Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Angry",
+            "Angry"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1001/persistent_disgust.mp4",
+          "actor": "1001",
+          "emotion": "disgust",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Angry \u2192 Happy",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1001/recurrent_disgust.mp4",
+          "actor": "1001",
+          "emotion": "disgust",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Angry \u2192 Angry \u2192 Angry \u2192 Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Angry",
+            "Angry"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1002/baselinestable_neutral.mp4",
+          "actor": "1002",
+          "emotion": null,
+          "expect": "BaselineStable",
+          "pred": "BaselineStable",
+          "correct": true,
+          "sequence": "Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [],
+          "emotion_correct": null,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1002/transient_happy.mp4",
+          "actor": "1002",
+          "emotion": "happy",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1002/persistent_happy.mp4",
+          "actor": "1002",
+          "emotion": "happy",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1002/recurrent_happy.mp4",
+          "actor": "1002",
+          "emotion": "happy",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy",
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1002/transient_angry.mp4",
+          "actor": "1002",
+          "emotion": "angry",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1002/persistent_angry.mp4",
+          "actor": "1002",
+          "emotion": "angry",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Angry",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Angry"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1002/recurrent_angry.mp4",
+          "actor": "1002",
+          "emotion": "angry",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral \u2192 Surprise \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy",
+            "Surprise"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1002/transient_disgust.mp4",
+          "actor": "1002",
+          "emotion": "disgust",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1002/persistent_disgust.mp4",
+          "actor": "1002",
+          "emotion": "disgust",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1002/recurrent_disgust.mp4",
+          "actor": "1002",
+          "emotion": "disgust",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy",
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1003/baselinestable_neutral.mp4",
+          "actor": "1003",
+          "emotion": null,
+          "expect": "BaselineStable",
+          "pred": "BaselineStable",
+          "correct": true,
+          "sequence": "Happy",
+          "baseline_emotion": "Happy",
+          "segment_emotions": [],
+          "emotion_correct": null,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1003/transient_happy.mp4",
+          "actor": "1003",
+          "emotion": "happy",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Happy \u2192 Happy \u2192 Happy",
+          "baseline_emotion": "Happy",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1003/persistent_happy.mp4",
+          "actor": "1003",
+          "emotion": "happy",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Happy \u2192 Happy",
+          "baseline_emotion": "Happy",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1003/recurrent_happy.mp4",
+          "actor": "1003",
+          "emotion": "happy",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Happy \u2192 Happy \u2192 Happy \u2192 Happy \u2192 Happy",
+          "baseline_emotion": "Happy",
+          "segment_emotions": [
+            "Happy",
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1003/transient_angry.mp4",
+          "actor": "1003",
+          "emotion": "angry",
+          "expect": "Transient",
+          "pred": "BaselineStable",
+          "correct": false,
+          "sequence": "Happy",
+          "baseline_emotion": "Happy",
+          "segment_emotions": [],
+          "emotion_correct": null,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1003/persistent_angry.mp4",
+          "actor": "1003",
+          "emotion": "angry",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Happy \u2192 Surprise",
+          "baseline_emotion": "Happy",
+          "segment_emotions": [
+            "Surprise"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1003/recurrent_angry.mp4",
+          "actor": "1003",
+          "emotion": "angry",
+          "expect": "Recurrent",
+          "pred": "Transient",
+          "correct": false,
+          "sequence": "Happy \u2192 Surprise \u2192 Happy",
+          "baseline_emotion": "Happy",
+          "segment_emotions": [
+            "Surprise"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1003/transient_disgust.mp4",
+          "actor": "1003",
+          "emotion": "disgust",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Happy \u2192 Angry \u2192 Happy",
+          "baseline_emotion": "Happy",
+          "segment_emotions": [
+            "Angry"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1003/persistent_disgust.mp4",
+          "actor": "1003",
+          "emotion": "disgust",
+          "expect": "Persistent",
+          "pred": "Recurrent",
+          "correct": false,
+          "sequence": "Happy \u2192 Angry \u2192 Happy \u2192 Angry",
+          "baseline_emotion": "Happy",
+          "segment_emotions": [
+            "Angry",
+            "Angry"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1003/recurrent_disgust.mp4",
+          "actor": "1003",
+          "emotion": "disgust",
+          "expect": "Recurrent",
+          "pred": "Transient",
+          "correct": false,
+          "sequence": "Happy \u2192 Angry \u2192 Happy",
+          "baseline_emotion": "Happy",
+          "segment_emotions": [
+            "Angry"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1004/baselinestable_neutral.mp4",
+          "actor": "1004",
+          "emotion": null,
+          "expect": "BaselineStable",
+          "pred": "Transient",
+          "correct": false,
+          "sequence": "Neutral \u2192 Fear \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Fear"
+          ],
+          "emotion_correct": null,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1004/transient_happy.mp4",
+          "actor": "1004",
+          "emotion": "happy",
+          "expect": "Transient",
+          "pred": "Recurrent",
+          "correct": false,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral \u2192 Fear \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy",
+            "Fear"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1004/persistent_happy.mp4",
+          "actor": "1004",
+          "emotion": "happy",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1004/recurrent_happy.mp4",
+          "actor": "1004",
+          "emotion": "happy",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy",
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1004/transient_angry.mp4",
+          "actor": "1004",
+          "emotion": "angry",
+          "expect": "Transient",
+          "pred": "Recurrent",
+          "correct": false,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral \u2192 Fear \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy",
+            "Fear"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1004/persistent_angry.mp4",
+          "actor": "1004",
+          "emotion": "angry",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1004/recurrent_angry.mp4",
+          "actor": "1004",
+          "emotion": "angry",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy",
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1004/transient_disgust.mp4",
+          "actor": "1004",
+          "emotion": "disgust",
+          "expect": "Transient",
+          "pred": "Recurrent",
+          "correct": false,
+          "sequence": "Neutral \u2192 Angry \u2192 Neutral \u2192 Fear \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Angry",
+            "Fear"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1004/persistent_disgust.mp4",
+          "actor": "1004",
+          "emotion": "disgust",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Angry",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Angry"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1004/recurrent_disgust.mp4",
+          "actor": "1004",
+          "emotion": "disgust",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Angry \u2192 Neutral \u2192 Fear \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Angry",
+            "Fear"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1005/baselinestable_neutral.mp4",
+          "actor": "1005",
+          "emotion": null,
+          "expect": "BaselineStable",
+          "pred": "Transient",
+          "correct": false,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": null,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1005/transient_happy.mp4",
+          "actor": "1005",
+          "emotion": "happy",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1005/persistent_happy.mp4",
+          "actor": "1005",
+          "emotion": "happy",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1005/recurrent_happy.mp4",
+          "actor": "1005",
+          "emotion": "happy",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy",
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1005/transient_angry.mp4",
+          "actor": "1005",
+          "emotion": "angry",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1005/persistent_angry.mp4",
+          "actor": "1005",
+          "emotion": "angry",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1005/recurrent_angry.mp4",
+          "actor": "1005",
+          "emotion": "angry",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy",
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1005/transient_disgust.mp4",
+          "actor": "1005",
+          "emotion": "disgust",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1005/persistent_disgust.mp4",
+          "actor": "1005",
+          "emotion": "disgust",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1005/recurrent_disgust.mp4",
+          "actor": "1005",
+          "emotion": "disgust",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy",
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1006/baselinestable_neutral.mp4",
+          "actor": "1006",
+          "emotion": null,
+          "expect": "BaselineStable",
+          "pred": "BaselineStable",
+          "correct": true,
+          "sequence": "Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [],
+          "emotion_correct": null,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1006/transient_happy.mp4",
+          "actor": "1006",
+          "emotion": "happy",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1006/persistent_happy.mp4",
+          "actor": "1006",
+          "emotion": "happy",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1006/recurrent_happy.mp4",
+          "actor": "1006",
+          "emotion": "happy",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy",
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1006/transient_angry.mp4",
+          "actor": "1006",
+          "emotion": "angry",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1006/persistent_angry.mp4",
+          "actor": "1006",
+          "emotion": "angry",
+          "expect": "Persistent",
+          "pred": "Recurrent",
+          "correct": false,
+          "sequence": "Neutral \u2192 Angry \u2192 Neutral \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Angry",
+            "Neutral"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1006/recurrent_angry.mp4",
+          "actor": "1006",
+          "emotion": "angry",
+          "expect": "Recurrent",
+          "pred": "Transient",
+          "correct": false,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1006/transient_disgust.mp4",
+          "actor": "1006",
+          "emotion": "disgust",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Neutral \u2192 Angry \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Angry"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1006/persistent_disgust.mp4",
+          "actor": "1006",
+          "emotion": "disgust",
+          "expect": "Persistent",
+          "pred": "Recurrent",
+          "correct": false,
+          "sequence": "Neutral \u2192 Angry \u2192 Neutral \u2192 Disgust",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Angry",
+            "Disgust"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1006/recurrent_disgust.mp4",
+          "actor": "1006",
+          "emotion": "disgust",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Angry \u2192 Neutral \u2192 Angry \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Angry",
+            "Angry"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1007/baselinestable_neutral.mp4",
+          "actor": "1007",
+          "emotion": null,
+          "expect": "BaselineStable",
+          "pred": "BaselineStable",
+          "correct": true,
+          "sequence": "Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [],
+          "emotion_correct": null,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1007/transient_happy.mp4",
+          "actor": "1007",
+          "emotion": "happy",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1007/persistent_happy.mp4",
+          "actor": "1007",
+          "emotion": "happy",
+          "expect": "Persistent",
+          "pred": "Recurrent",
+          "correct": false,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral \u2192 Happy",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy",
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1007/recurrent_happy.mp4",
+          "actor": "1007",
+          "emotion": "happy",
+          "expect": "Recurrent",
+          "pred": "Transient",
+          "correct": false,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1007/transient_angry.mp4",
+          "actor": "1007",
+          "emotion": "angry",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1007/persistent_angry.mp4",
+          "actor": "1007",
+          "emotion": "angry",
+          "expect": "Persistent",
+          "pred": "Transient",
+          "correct": false,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1007/recurrent_angry.mp4",
+          "actor": "1007",
+          "emotion": "angry",
+          "expect": "Recurrent",
+          "pred": "Transient",
+          "correct": false,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1007/transient_disgust.mp4",
+          "actor": "1007",
+          "emotion": "disgust",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Neutral \u2192 Angry \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Angry"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1007/persistent_disgust.mp4",
+          "actor": "1007",
+          "emotion": "disgust",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Sad",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Sad"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1007/recurrent_disgust.mp4",
+          "actor": "1007",
+          "emotion": "disgust",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Angry \u2192 Neutral \u2192 Neutral \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Angry",
+            "Neutral"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1008/baselinestable_neutral.mp4",
+          "actor": "1008",
+          "emotion": null,
+          "expect": "BaselineStable",
+          "pred": "BaselineStable",
+          "correct": true,
+          "sequence": "Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [],
+          "emotion_correct": null,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1008/transient_happy.mp4",
+          "actor": "1008",
+          "emotion": "happy",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1008/persistent_happy.mp4",
+          "actor": "1008",
+          "emotion": "happy",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1008/recurrent_happy.mp4",
+          "actor": "1008",
+          "emotion": "happy",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy",
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1008/transient_angry.mp4",
+          "actor": "1008",
+          "emotion": "angry",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Neutral \u2192 Angry \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Angry"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1008/persistent_angry.mp4",
+          "actor": "1008",
+          "emotion": "angry",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1008/recurrent_angry.mp4",
+          "actor": "1008",
+          "emotion": "angry",
+          "expect": "Recurrent",
+          "pred": "Transient",
+          "correct": false,
+          "sequence": "Neutral \u2192 Angry \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Angry"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1008/transient_disgust.mp4",
+          "actor": "1008",
+          "emotion": "disgust",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Neutral \u2192 Angry \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Angry"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1008/persistent_disgust.mp4",
+          "actor": "1008",
+          "emotion": "disgust",
+          "expect": "Persistent",
+          "pred": "Recurrent",
+          "correct": false,
+          "sequence": "Neutral \u2192 Angry \u2192 Neutral \u2192 Happy",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Angry",
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1008/recurrent_disgust.mp4",
+          "actor": "1008",
+          "emotion": "disgust",
+          "expect": "Recurrent",
+          "pred": "Transient",
+          "correct": false,
+          "sequence": "Neutral \u2192 Angry \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Angry"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1009/baselinestable_neutral.mp4",
+          "actor": "1009",
+          "emotion": null,
+          "expect": "BaselineStable",
+          "pred": "Persistent",
+          "correct": false,
+          "sequence": "Neutral \u2192 Angry",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Angry"
+          ],
+          "emotion_correct": null,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1009/transient_happy.mp4",
+          "actor": "1009",
+          "emotion": "happy",
+          "expect": "Transient",
+          "pred": "Recurrent",
+          "correct": false,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral \u2192 Angry",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy",
+            "Angry"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1009/persistent_happy.mp4",
+          "actor": "1009",
+          "emotion": "happy",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1009/recurrent_happy.mp4",
+          "actor": "1009",
+          "emotion": "happy",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy",
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1009/transient_angry.mp4",
+          "actor": "1009",
+          "emotion": "angry",
+          "expect": "Transient",
+          "pred": "Recurrent",
+          "correct": false,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral \u2192 Angry",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy",
+            "Angry"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1009/persistent_angry.mp4",
+          "actor": "1009",
+          "emotion": "angry",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1009/recurrent_angry.mp4",
+          "actor": "1009",
+          "emotion": "angry",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy",
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1009/transient_disgust.mp4",
+          "actor": "1009",
+          "emotion": "disgust",
+          "expect": "Transient",
+          "pred": "Recurrent",
+          "correct": false,
+          "sequence": "Neutral \u2192 Sad \u2192 Neutral \u2192 Angry",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Sad",
+            "Angry"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1009/persistent_disgust.mp4",
+          "actor": "1009",
+          "emotion": "disgust",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Angry",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Angry"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1009/recurrent_disgust.mp4",
+          "actor": "1009",
+          "emotion": "disgust",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Sad \u2192 Neutral \u2192 Angry \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Sad",
+            "Angry"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1010/baselinestable_neutral.mp4",
+          "actor": "1010",
+          "emotion": null,
+          "expect": "BaselineStable",
+          "pred": "Transient",
+          "correct": false,
+          "sequence": "Angry \u2192 Happy \u2192 Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": null,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1010/transient_happy.mp4",
+          "actor": "1010",
+          "emotion": "happy",
+          "expect": "Transient",
+          "pred": "Recurrent",
+          "correct": false,
+          "sequence": "Angry \u2192 Happy \u2192 Angry \u2192 Happy \u2192 Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Happy",
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1010/persistent_happy.mp4",
+          "actor": "1010",
+          "emotion": "happy",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Angry \u2192 Happy",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1010/recurrent_happy.mp4",
+          "actor": "1010",
+          "emotion": "happy",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Angry \u2192 Happy \u2192 Angry \u2192 Happy \u2192 Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Happy",
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1010/transient_angry.mp4",
+          "actor": "1010",
+          "emotion": "angry",
+          "expect": "Transient",
+          "pred": "Recurrent",
+          "correct": false,
+          "sequence": "Angry \u2192 Angry \u2192 Angry \u2192 Happy \u2192 Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Angry",
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1010/persistent_angry.mp4",
+          "actor": "1010",
+          "emotion": "angry",
+          "expect": "Persistent",
+          "pred": "Recurrent",
+          "correct": false,
+          "sequence": "Angry \u2192 Happy \u2192 Angry \u2192 Fear \u2192 Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Happy",
+            "Fear"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1010/recurrent_angry.mp4",
+          "actor": "1010",
+          "emotion": "angry",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Angry \u2192 Angry \u2192 Angry \u2192 Angry \u2192 Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Angry",
+            "Angry"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1010/transient_disgust.mp4",
+          "actor": "1010",
+          "emotion": "disgust",
+          "expect": "Transient",
+          "pred": "Recurrent",
+          "correct": false,
+          "sequence": "Angry \u2192 Neutral \u2192 Angry \u2192 Happy \u2192 Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Neutral",
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1010/persistent_disgust.mp4",
+          "actor": "1010",
+          "emotion": "disgust",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Angry \u2192 Happy",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1010/recurrent_disgust.mp4",
+          "actor": "1010",
+          "emotion": "disgust",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Angry \u2192 Neutral \u2192 Angry \u2192 Neutral \u2192 Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Neutral",
+            "Neutral"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1011/baselinestable_neutral.mp4",
+          "actor": "1011",
+          "emotion": null,
+          "expect": "BaselineStable",
+          "pred": "BaselineStable",
+          "correct": true,
+          "sequence": "Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [],
+          "emotion_correct": null,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1011/transient_happy.mp4",
+          "actor": "1011",
+          "emotion": "happy",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Angry \u2192 Happy \u2192 Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1011/persistent_happy.mp4",
+          "actor": "1011",
+          "emotion": "happy",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Angry \u2192 Happy",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1011/recurrent_happy.mp4",
+          "actor": "1011",
+          "emotion": "happy",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Angry \u2192 Happy \u2192 Angry \u2192 Happy \u2192 Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Happy",
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1011/transient_angry.mp4",
+          "actor": "1011",
+          "emotion": "angry",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Angry \u2192 Angry \u2192 Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Angry"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1011/persistent_angry.mp4",
+          "actor": "1011",
+          "emotion": "angry",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Angry \u2192 Happy \u2192 Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1011/recurrent_angry.mp4",
+          "actor": "1011",
+          "emotion": "angry",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Angry \u2192 Angry \u2192 Angry \u2192 Surprise",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Angry",
+            "Surprise"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1011/transient_disgust.mp4",
+          "actor": "1011",
+          "emotion": "disgust",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Angry \u2192 Angry \u2192 Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Angry"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1011/persistent_disgust.mp4",
+          "actor": "1011",
+          "emotion": "disgust",
+          "expect": "Persistent",
+          "pred": "Transient",
+          "correct": false,
+          "sequence": "Angry \u2192 Angry \u2192 Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Angry"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1011/recurrent_disgust.mp4",
+          "actor": "1011",
+          "emotion": "disgust",
+          "expect": "Recurrent",
+          "pred": "Transient",
+          "correct": false,
+          "sequence": "Angry \u2192 Angry \u2192 Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Angry"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1012/baselinestable_neutral.mp4",
+          "actor": "1012",
+          "emotion": null,
+          "expect": "BaselineStable",
+          "pred": "BaselineStable",
+          "correct": true,
+          "sequence": "Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [],
+          "emotion_correct": null,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1012/transient_happy.mp4",
+          "actor": "1012",
+          "emotion": "happy",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1012/persistent_happy.mp4",
+          "actor": "1012",
+          "emotion": "happy",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1012/recurrent_happy.mp4",
+          "actor": "1012",
+          "emotion": "happy",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy",
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1012/transient_angry.mp4",
+          "actor": "1012",
+          "emotion": "angry",
+          "expect": "Transient",
+          "pred": "BaselineStable",
+          "correct": false,
+          "sequence": "Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [],
+          "emotion_correct": null,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1012/persistent_angry.mp4",
+          "actor": "1012",
+          "emotion": "angry",
+          "expect": "Persistent",
+          "pred": "BaselineStable",
+          "correct": false,
+          "sequence": "Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [],
+          "emotion_correct": null,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1012/recurrent_angry.mp4",
+          "actor": "1012",
+          "emotion": "angry",
+          "expect": "Recurrent",
+          "pred": "BaselineStable",
+          "correct": false,
+          "sequence": "Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [],
+          "emotion_correct": null,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1012/transient_disgust.mp4",
+          "actor": "1012",
+          "emotion": "disgust",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Neutral \u2192 Angry \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Angry"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1012/persistent_disgust.mp4",
+          "actor": "1012",
+          "emotion": "disgust",
+          "expect": "Persistent",
+          "pred": "Recurrent",
+          "correct": false,
+          "sequence": "Neutral \u2192 Angry \u2192 Neutral \u2192 Angry",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Angry",
+            "Angry"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1012/recurrent_disgust.mp4",
+          "actor": "1012",
+          "emotion": "disgust",
+          "expect": "Recurrent",
+          "pred": "Transient",
+          "correct": false,
+          "sequence": "Neutral \u2192 Angry \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Angry"
+          ],
+          "emotion_correct": false,
+          "error": null
+        }
+      ]
+    },
+    "landmarks": {
+      "tpr": {
+        "n": 120,
+        "accuracy": 0.7333,
+        "macro_f1": 0.7358,
+        "per_class": {
+          "Transient": {
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1": 0.75,
+            "n": 36
+          },
+          "Persistent": {
+            "precision": 0.757,
+            "recall": 0.778,
+            "f1": 0.767,
+            "n": 36
+          },
+          "Recurrent": {
+            "precision": 0.686,
+            "recall": 0.667,
+            "f1": 0.676,
+            "n": 36
+          },
+          "BaselineStable": {
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1": 0.75,
+            "n": 12
+          }
+        },
+        "confusion_matrix": [
+          [
+            27,
+            3,
+            4,
+            2
+          ],
+          [
+            1,
+            28,
+            7,
+            0
+          ],
+          [
+            7,
+            4,
+            24,
+            1
+          ],
+          [
+            1,
+            2,
+            0,
+            9
+          ]
+        ],
+        "labels": [
+          "Transient",
+          "Persistent",
+          "Recurrent",
+          "BaselineStable"
+        ]
+      },
+      "emotion_label_accuracy": 0.4286,
+      "emotion_label_n": 105,
+      "baseline_neutral_rate": 0.6667,
+      "seconds": 951.3,
+      "rows": [
+        {
+          "clip": "data/raw/cremad_tpr/actor_1001/baselinestable_neutral.mp4",
+          "actor": "1001",
+          "emotion": null,
+          "expect": "BaselineStable",
+          "pred": "BaselineStable",
+          "correct": true,
+          "sequence": "Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [],
+          "emotion_correct": null,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1001/transient_happy.mp4",
+          "actor": "1001",
+          "emotion": "happy",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Angry \u2192 Happy \u2192 Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1001/persistent_happy.mp4",
+          "actor": "1001",
+          "emotion": "happy",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Angry \u2192 Happy",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1001/recurrent_happy.mp4",
+          "actor": "1001",
+          "emotion": "happy",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Angry \u2192 Happy \u2192 Angry \u2192 Happy \u2192 Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Happy",
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1001/transient_angry.mp4",
+          "actor": "1001",
+          "emotion": "angry",
+          "expect": "Transient",
+          "pred": "BaselineStable",
+          "correct": false,
+          "sequence": "Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [],
+          "emotion_correct": null,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1001/persistent_angry.mp4",
+          "actor": "1001",
+          "emotion": "angry",
+          "expect": "Persistent",
+          "pred": "Transient",
+          "correct": false,
+          "sequence": "Angry \u2192 Angry \u2192 Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Angry"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1001/recurrent_angry.mp4",
+          "actor": "1001",
+          "emotion": "angry",
+          "expect": "Recurrent",
+          "pred": "BaselineStable",
+          "correct": false,
+          "sequence": "Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [],
+          "emotion_correct": null,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1001/transient_disgust.mp4",
+          "actor": "1001",
+          "emotion": "disgust",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Angry \u2192 Angry \u2192 Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Angry"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1001/persistent_disgust.mp4",
+          "actor": "1001",
+          "emotion": "disgust",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Angry \u2192 Happy",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1001/recurrent_disgust.mp4",
+          "actor": "1001",
+          "emotion": "disgust",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Angry \u2192 Angry \u2192 Angry \u2192 Angry \u2192 Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Angry",
+            "Angry"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1002/baselinestable_neutral.mp4",
+          "actor": "1002",
+          "emotion": null,
+          "expect": "BaselineStable",
+          "pred": "BaselineStable",
+          "correct": true,
+          "sequence": "Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [],
+          "emotion_correct": null,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1002/transient_happy.mp4",
+          "actor": "1002",
+          "emotion": "happy",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1002/persistent_happy.mp4",
+          "actor": "1002",
+          "emotion": "happy",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1002/recurrent_happy.mp4",
+          "actor": "1002",
+          "emotion": "happy",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy",
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1002/transient_angry.mp4",
+          "actor": "1002",
+          "emotion": "angry",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1002/persistent_angry.mp4",
+          "actor": "1002",
+          "emotion": "angry",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Angry",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Angry"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1002/recurrent_angry.mp4",
+          "actor": "1002",
+          "emotion": "angry",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral \u2192 Surprise \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy",
+            "Surprise"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1002/transient_disgust.mp4",
+          "actor": "1002",
+          "emotion": "disgust",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1002/persistent_disgust.mp4",
+          "actor": "1002",
+          "emotion": "disgust",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1002/recurrent_disgust.mp4",
+          "actor": "1002",
+          "emotion": "disgust",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy",
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1003/baselinestable_neutral.mp4",
+          "actor": "1003",
+          "emotion": null,
+          "expect": "BaselineStable",
+          "pred": "Transient",
+          "correct": false,
+          "sequence": "Happy \u2192 Neutral \u2192 Happy",
+          "baseline_emotion": "Happy",
+          "segment_emotions": [
+            "Neutral"
+          ],
+          "emotion_correct": null,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1003/transient_happy.mp4",
+          "actor": "1003",
+          "emotion": "happy",
+          "expect": "Transient",
+          "pred": "Recurrent",
+          "correct": false,
+          "sequence": "Happy \u2192 Happy \u2192 Happy \u2192 Neutral \u2192 Happy",
+          "baseline_emotion": "Happy",
+          "segment_emotions": [
+            "Happy",
+            "Neutral"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1003/persistent_happy.mp4",
+          "actor": "1003",
+          "emotion": "happy",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Happy \u2192 Happy",
+          "baseline_emotion": "Happy",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1003/recurrent_happy.mp4",
+          "actor": "1003",
+          "emotion": "happy",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Happy \u2192 Happy \u2192 Happy \u2192 Happy \u2192 Happy",
+          "baseline_emotion": "Happy",
+          "segment_emotions": [
+            "Happy",
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1003/transient_angry.mp4",
+          "actor": "1003",
+          "emotion": "angry",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Happy \u2192 Neutral \u2192 Happy",
+          "baseline_emotion": "Happy",
+          "segment_emotions": [
+            "Neutral"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1003/persistent_angry.mp4",
+          "actor": "1003",
+          "emotion": "angry",
+          "expect": "Persistent",
+          "pred": "Recurrent",
+          "correct": false,
+          "sequence": "Happy \u2192 Happy \u2192 Happy \u2192 Happy \u2192 Happy \u2192 Fear",
+          "baseline_emotion": "Happy",
+          "segment_emotions": [
+            "Happy",
+            "Happy",
+            "Fear"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1003/recurrent_angry.mp4",
+          "actor": "1003",
+          "emotion": "angry",
+          "expect": "Recurrent",
+          "pred": "Transient",
+          "correct": false,
+          "sequence": "Happy \u2192 Neutral \u2192 Happy",
+          "baseline_emotion": "Happy",
+          "segment_emotions": [
+            "Neutral"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1003/transient_disgust.mp4",
+          "actor": "1003",
+          "emotion": "disgust",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Happy \u2192 Neutral \u2192 Happy",
+          "baseline_emotion": "Happy",
+          "segment_emotions": [
+            "Neutral"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1003/persistent_disgust.mp4",
+          "actor": "1003",
+          "emotion": "disgust",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Happy \u2192 Angry \u2192 Happy",
+          "baseline_emotion": "Happy",
+          "segment_emotions": [
+            "Angry"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1003/recurrent_disgust.mp4",
+          "actor": "1003",
+          "emotion": "disgust",
+          "expect": "Recurrent",
+          "pred": "Persistent",
+          "correct": false,
+          "sequence": "Happy \u2192 Neutral \u2192 Happy",
+          "baseline_emotion": "Happy",
+          "segment_emotions": [
+            "Neutral"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1004/baselinestable_neutral.mp4",
+          "actor": "1004",
+          "emotion": null,
+          "expect": "BaselineStable",
+          "pred": "Persistent",
+          "correct": false,
+          "sequence": "Neutral \u2192 Fear",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Fear"
+          ],
+          "emotion_correct": null,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1004/transient_happy.mp4",
+          "actor": "1004",
+          "emotion": "happy",
+          "expect": "Transient",
+          "pred": "Recurrent",
+          "correct": false,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral \u2192 Surprise",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy",
+            "Surprise"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1004/persistent_happy.mp4",
+          "actor": "1004",
+          "emotion": "happy",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1004/recurrent_happy.mp4",
+          "actor": "1004",
+          "emotion": "happy",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral \u2192 Happy",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy",
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1004/transient_angry.mp4",
+          "actor": "1004",
+          "emotion": "angry",
+          "expect": "Transient",
+          "pred": "Recurrent",
+          "correct": false,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral \u2192 Surprise \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy",
+            "Surprise"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1004/persistent_angry.mp4",
+          "actor": "1004",
+          "emotion": "angry",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1004/recurrent_angry.mp4",
+          "actor": "1004",
+          "emotion": "angry",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral \u2192 Happy",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy",
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1004/transient_disgust.mp4",
+          "actor": "1004",
+          "emotion": "disgust",
+          "expect": "Transient",
+          "pred": "Recurrent",
+          "correct": false,
+          "sequence": "Neutral \u2192 Angry \u2192 Neutral \u2192 Fear",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Angry",
+            "Fear"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1004/persistent_disgust.mp4",
+          "actor": "1004",
+          "emotion": "disgust",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Angry",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Angry"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1004/recurrent_disgust.mp4",
+          "actor": "1004",
+          "emotion": "disgust",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Angry \u2192 Neutral \u2192 Angry",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Angry",
+            "Angry"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1005/baselinestable_neutral.mp4",
+          "actor": "1005",
+          "emotion": null,
+          "expect": "BaselineStable",
+          "pred": "BaselineStable",
+          "correct": true,
+          "sequence": "Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [],
+          "emotion_correct": null,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1005/transient_happy.mp4",
+          "actor": "1005",
+          "emotion": "happy",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1005/persistent_happy.mp4",
+          "actor": "1005",
+          "emotion": "happy",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1005/recurrent_happy.mp4",
+          "actor": "1005",
+          "emotion": "happy",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy",
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1005/transient_angry.mp4",
+          "actor": "1005",
+          "emotion": "angry",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1005/persistent_angry.mp4",
+          "actor": "1005",
+          "emotion": "angry",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1005/recurrent_angry.mp4",
+          "actor": "1005",
+          "emotion": "angry",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy",
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1005/transient_disgust.mp4",
+          "actor": "1005",
+          "emotion": "disgust",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1005/persistent_disgust.mp4",
+          "actor": "1005",
+          "emotion": "disgust",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1005/recurrent_disgust.mp4",
+          "actor": "1005",
+          "emotion": "disgust",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy",
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1006/baselinestable_neutral.mp4",
+          "actor": "1006",
+          "emotion": null,
+          "expect": "BaselineStable",
+          "pred": "BaselineStable",
+          "correct": true,
+          "sequence": "Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [],
+          "emotion_correct": null,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1006/transient_happy.mp4",
+          "actor": "1006",
+          "emotion": "happy",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1006/persistent_happy.mp4",
+          "actor": "1006",
+          "emotion": "happy",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1006/recurrent_happy.mp4",
+          "actor": "1006",
+          "emotion": "happy",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy",
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1006/transient_angry.mp4",
+          "actor": "1006",
+          "emotion": "angry",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1006/persistent_angry.mp4",
+          "actor": "1006",
+          "emotion": "angry",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Angry",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Angry"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1006/recurrent_angry.mp4",
+          "actor": "1006",
+          "emotion": "angry",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral \u2192 Angry \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy",
+            "Angry"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1006/transient_disgust.mp4",
+          "actor": "1006",
+          "emotion": "disgust",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Neutral \u2192 Angry \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Angry"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1006/persistent_disgust.mp4",
+          "actor": "1006",
+          "emotion": "disgust",
+          "expect": "Persistent",
+          "pred": "Recurrent",
+          "correct": false,
+          "sequence": "Neutral \u2192 Angry \u2192 Neutral \u2192 Disgust",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Angry",
+            "Disgust"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1006/recurrent_disgust.mp4",
+          "actor": "1006",
+          "emotion": "disgust",
+          "expect": "Recurrent",
+          "pred": "Transient",
+          "correct": false,
+          "sequence": "Neutral \u2192 Angry \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Angry"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1007/baselinestable_neutral.mp4",
+          "actor": "1007",
+          "emotion": null,
+          "expect": "BaselineStable",
+          "pred": "Persistent",
+          "correct": false,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": null,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1007/transient_happy.mp4",
+          "actor": "1007",
+          "emotion": "happy",
+          "expect": "Transient",
+          "pred": "Persistent",
+          "correct": false,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1007/persistent_happy.mp4",
+          "actor": "1007",
+          "emotion": "happy",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1007/recurrent_happy.mp4",
+          "actor": "1007",
+          "emotion": "happy",
+          "expect": "Recurrent",
+          "pred": "Persistent",
+          "correct": false,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1007/transient_angry.mp4",
+          "actor": "1007",
+          "emotion": "angry",
+          "expect": "Transient",
+          "pred": "Persistent",
+          "correct": false,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1007/persistent_angry.mp4",
+          "actor": "1007",
+          "emotion": "angry",
+          "expect": "Persistent",
+          "pred": "Recurrent",
+          "correct": false,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy",
+            "Neutral"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1007/recurrent_angry.mp4",
+          "actor": "1007",
+          "emotion": "angry",
+          "expect": "Recurrent",
+          "pred": "Persistent",
+          "correct": false,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1007/transient_disgust.mp4",
+          "actor": "1007",
+          "emotion": "disgust",
+          "expect": "Transient",
+          "pred": "Persistent",
+          "correct": false,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1007/persistent_disgust.mp4",
+          "actor": "1007",
+          "emotion": "disgust",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Sad",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Sad"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1007/recurrent_disgust.mp4",
+          "actor": "1007",
+          "emotion": "disgust",
+          "expect": "Recurrent",
+          "pred": "Persistent",
+          "correct": false,
+          "sequence": "Neutral \u2192 Angry \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Angry"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1008/baselinestable_neutral.mp4",
+          "actor": "1008",
+          "emotion": null,
+          "expect": "BaselineStable",
+          "pred": "BaselineStable",
+          "correct": true,
+          "sequence": "Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [],
+          "emotion_correct": null,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1008/transient_happy.mp4",
+          "actor": "1008",
+          "emotion": "happy",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1008/persistent_happy.mp4",
+          "actor": "1008",
+          "emotion": "happy",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1008/recurrent_happy.mp4",
+          "actor": "1008",
+          "emotion": "happy",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy",
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1008/transient_angry.mp4",
+          "actor": "1008",
+          "emotion": "angry",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Neutral \u2192 Angry \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Angry"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1008/persistent_angry.mp4",
+          "actor": "1008",
+          "emotion": "angry",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Angry",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Angry"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1008/recurrent_angry.mp4",
+          "actor": "1008",
+          "emotion": "angry",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Angry \u2192 Neutral \u2192 Angry \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Angry",
+            "Angry"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1008/transient_disgust.mp4",
+          "actor": "1008",
+          "emotion": "disgust",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Neutral \u2192 Angry \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Angry"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1008/persistent_disgust.mp4",
+          "actor": "1008",
+          "emotion": "disgust",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1008/recurrent_disgust.mp4",
+          "actor": "1008",
+          "emotion": "disgust",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Angry \u2192 Neutral \u2192 Angry \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Angry",
+            "Angry"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1009/baselinestable_neutral.mp4",
+          "actor": "1009",
+          "emotion": null,
+          "expect": "BaselineStable",
+          "pred": "BaselineStable",
+          "correct": true,
+          "sequence": "Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [],
+          "emotion_correct": null,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1009/transient_happy.mp4",
+          "actor": "1009",
+          "emotion": "happy",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1009/persistent_happy.mp4",
+          "actor": "1009",
+          "emotion": "happy",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1009/recurrent_happy.mp4",
+          "actor": "1009",
+          "emotion": "happy",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy",
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1009/transient_angry.mp4",
+          "actor": "1009",
+          "emotion": "angry",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1009/persistent_angry.mp4",
+          "actor": "1009",
+          "emotion": "angry",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1009/recurrent_angry.mp4",
+          "actor": "1009",
+          "emotion": "angry",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy",
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1009/transient_disgust.mp4",
+          "actor": "1009",
+          "emotion": "disgust",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Neutral \u2192 Sad \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Sad"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1009/persistent_disgust.mp4",
+          "actor": "1009",
+          "emotion": "disgust",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Angry",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Angry"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1009/recurrent_disgust.mp4",
+          "actor": "1009",
+          "emotion": "disgust",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Sad \u2192 Neutral \u2192 Angry \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Sad",
+            "Angry"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1010/baselinestable_neutral.mp4",
+          "actor": "1010",
+          "emotion": null,
+          "expect": "BaselineStable",
+          "pred": "BaselineStable",
+          "correct": true,
+          "sequence": "Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [],
+          "emotion_correct": null,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1010/transient_happy.mp4",
+          "actor": "1010",
+          "emotion": "happy",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Angry \u2192 Happy \u2192 Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1010/persistent_happy.mp4",
+          "actor": "1010",
+          "emotion": "happy",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Angry \u2192 Happy",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1010/recurrent_happy.mp4",
+          "actor": "1010",
+          "emotion": "happy",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Angry \u2192 Happy \u2192 Angry \u2192 Happy",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Happy",
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1010/transient_angry.mp4",
+          "actor": "1010",
+          "emotion": "angry",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Angry \u2192 Angry \u2192 Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Angry"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1010/persistent_angry.mp4",
+          "actor": "1010",
+          "emotion": "angry",
+          "expect": "Persistent",
+          "pred": "Recurrent",
+          "correct": false,
+          "sequence": "Angry \u2192 Happy \u2192 Angry \u2192 Fear \u2192 Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Happy",
+            "Fear"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1010/recurrent_angry.mp4",
+          "actor": "1010",
+          "emotion": "angry",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Angry \u2192 Angry \u2192 Angry \u2192 Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Angry",
+            "Angry"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1010/transient_disgust.mp4",
+          "actor": "1010",
+          "emotion": "disgust",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Angry \u2192 Angry \u2192 Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Angry"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1010/persistent_disgust.mp4",
+          "actor": "1010",
+          "emotion": "disgust",
+          "expect": "Persistent",
+          "pred": "Recurrent",
+          "correct": false,
+          "sequence": "Angry \u2192 Happy \u2192 Angry \u2192 Happy",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Happy",
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1010/recurrent_disgust.mp4",
+          "actor": "1010",
+          "emotion": "disgust",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Angry \u2192 Angry \u2192 Angry \u2192 Neutral",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Angry",
+            "Neutral"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1011/baselinestable_neutral.mp4",
+          "actor": "1011",
+          "emotion": null,
+          "expect": "BaselineStable",
+          "pred": "BaselineStable",
+          "correct": true,
+          "sequence": "Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [],
+          "emotion_correct": null,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1011/transient_happy.mp4",
+          "actor": "1011",
+          "emotion": "happy",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Angry \u2192 Happy \u2192 Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1011/persistent_happy.mp4",
+          "actor": "1011",
+          "emotion": "happy",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Angry \u2192 Happy",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1011/recurrent_happy.mp4",
+          "actor": "1011",
+          "emotion": "happy",
+          "expect": "Recurrent",
+          "pred": "Transient",
+          "correct": false,
+          "sequence": "Angry \u2192 Happy \u2192 Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1011/transient_angry.mp4",
+          "actor": "1011",
+          "emotion": "angry",
+          "expect": "Transient",
+          "pred": "BaselineStable",
+          "correct": false,
+          "sequence": "Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [],
+          "emotion_correct": null,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1011/persistent_angry.mp4",
+          "actor": "1011",
+          "emotion": "angry",
+          "expect": "Persistent",
+          "pred": "Recurrent",
+          "correct": false,
+          "sequence": "Angry \u2192 Angry \u2192 Angry \u2192 Happy",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Angry",
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1011/recurrent_angry.mp4",
+          "actor": "1011",
+          "emotion": "angry",
+          "expect": "Recurrent",
+          "pred": "Transient",
+          "correct": false,
+          "sequence": "Angry \u2192 Surprise \u2192 Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Surprise"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1011/transient_disgust.mp4",
+          "actor": "1011",
+          "emotion": "disgust",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Angry \u2192 Angry \u2192 Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Angry"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1011/persistent_disgust.mp4",
+          "actor": "1011",
+          "emotion": "disgust",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Angry \u2192 Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Angry"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1011/recurrent_disgust.mp4",
+          "actor": "1011",
+          "emotion": "disgust",
+          "expect": "Recurrent",
+          "pred": "Transient",
+          "correct": false,
+          "sequence": "Angry \u2192 Angry \u2192 Angry",
+          "baseline_emotion": "Angry",
+          "segment_emotions": [
+            "Angry"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1012/baselinestable_neutral.mp4",
+          "actor": "1012",
+          "emotion": null,
+          "expect": "BaselineStable",
+          "pred": "BaselineStable",
+          "correct": true,
+          "sequence": "Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [],
+          "emotion_correct": null,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1012/transient_happy.mp4",
+          "actor": "1012",
+          "emotion": "happy",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1012/persistent_happy.mp4",
+          "actor": "1012",
+          "emotion": "happy",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1012/recurrent_happy.mp4",
+          "actor": "1012",
+          "emotion": "happy",
+          "expect": "Recurrent",
+          "pred": "Recurrent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy",
+            "Happy"
+          ],
+          "emotion_correct": true,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1012/transient_angry.mp4",
+          "actor": "1012",
+          "emotion": "angry",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1012/persistent_angry.mp4",
+          "actor": "1012",
+          "emotion": "angry",
+          "expect": "Persistent",
+          "pred": "Recurrent",
+          "correct": false,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral \u2192 Angry",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy",
+            "Angry"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1012/recurrent_angry.mp4",
+          "actor": "1012",
+          "emotion": "angry",
+          "expect": "Recurrent",
+          "pred": "Transient",
+          "correct": false,
+          "sequence": "Neutral \u2192 Happy \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Happy"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1012/transient_disgust.mp4",
+          "actor": "1012",
+          "emotion": "disgust",
+          "expect": "Transient",
+          "pred": "Transient",
+          "correct": true,
+          "sequence": "Neutral \u2192 Angry \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Angry"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1012/persistent_disgust.mp4",
+          "actor": "1012",
+          "emotion": "disgust",
+          "expect": "Persistent",
+          "pred": "Persistent",
+          "correct": true,
+          "sequence": "Neutral \u2192 Angry",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Angry"
+          ],
+          "emotion_correct": false,
+          "error": null
+        },
+        {
+          "clip": "data/raw/cremad_tpr/actor_1012/recurrent_disgust.mp4",
+          "actor": "1012",
+          "emotion": "disgust",
+          "expect": "Recurrent",
+          "pred": "Transient",
+          "correct": false,
+          "sequence": "Neutral \u2192 Angry \u2192 Neutral",
+          "baseline_emotion": "Neutral",
+          "segment_emotions": [
+            "Angry"
+          ],
+          "emotion_correct": false,
+          "error": null
+        }
+      ]
+    }
+  }
+}

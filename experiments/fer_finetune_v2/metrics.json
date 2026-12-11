@@ -1,0 +1,265 @@
+{
+  "dataset": "FER-2013 (public, Kaggle ICML 2013 challenge train.csv)",
+  "pretrained_backbone": "torchvision ResNet18 ImageNet1K_V1",
+  "split": {
+    "train": 22965,
+    "val": 2872,
+    "test": 2872,
+    "seed": 42,
+    "stratified": true
+  },
+  "hyperparams": {
+    "zip": "/home/md-rayhan/ptfea/data/raw/fer2013/train.csv.zip",
+    "epochs": 18,
+    "batch_size": 128,
+    "lr": 0.002,
+    "seed": 42,
+    "threads": 12,
+    "workers": 4,
+    "out": "/home/md-rayhan/ptfea/models/fer/resnet18_fer2013.pt",
+    "limit": 0
+  },
+  "best_val_acc": 0.6616,
+  "test": {
+    "accuracy": 0.6678,
+    "macro_f1": 0.6377,
+    "per_class": {
+      "Angry": {
+        "precision": 0.5678,
+        "recall": 0.555,
+        "f1": 0.5613,
+        "support": 400
+      },
+      "Disgust": {
+        "precision": 0.5435,
+        "recall": 0.5682,
+        "f1": 0.5556,
+        "support": 44
+      },
+      "Fear": {
+        "precision": 0.5514,
+        "recall": 0.4707,
+        "f1": 0.5079,
+        "support": 410
+      },
+      "Happy": {
+        "precision": 0.8729,
+        "recall": 0.8463,
+        "f1": 0.8594,
+        "support": 722
+      },
+      "Sad": {
+        "precision": 0.5708,
+        "recall": 0.5756,
+        "f1": 0.5732,
+        "support": 483
+      },
+      "Surprise": {
+        "precision": 0.7398,
+        "recall": 0.7981,
+        "f1": 0.7678,
+        "support": 317
+      },
+      "Neutral": {
+        "precision": 0.6043,
+        "recall": 0.6774,
+        "f1": 0.6388,
+        "support": 496
+      }
+    },
+    "confusion_matrix": [
+      [
+        222,
+        6,
+        39,
+        15,
+        53,
+        8,
+        57
+      ],
+      [
+        7,
+        25,
+        1,
+        2,
+        4,
+        1,
+        4
+      ],
+      [
+        54,
+        2,
+        193,
+        14,
+        67,
+        39,
+        41
+      ],
+      [
+        15,
+        1,
+        10,
+        611,
+        22,
+        22,
+        41
+      ],
+      [
+        51,
+        8,
+        59,
+        13,
+        278,
+        7,
+        67
+      ],
+      [
+        11,
+        1,
+        21,
+        17,
+        4,
+        253,
+        10
+      ],
+      [
+        31,
+        3,
+        27,
+        28,
+        59,
+        12,
+        336
+      ]
+    ],
+    "labels": [
+      "Angry",
+      "Disgust",
+      "Fear",
+      "Happy",
+      "Sad",
+      "Surprise",
+      "Neutral"
+    ]
+  },
+  "test_flip_tta": {
+    "accuracy": 0.6758,
+    "macro_f1": 0.6469
+  },
+  "previous_model_test": {
+    "accuracy": 0.5178,
+    "macro_f1": 0.4727
+  },
+  "promoted_to": "/home/md-rayhan/ptfea/models/fer/resnet18_fer2013.pt",
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.9571400923898166,
+      "train_acc": 0.3338123231003701,
+      "val_acc": 0.5010445682451253
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.6163843920151444,
+      "train_acc": 0.49153059002830396,
+      "val_acc": 0.4881615598885794
+    },
+    {
+      "epoch": 3,
+      "train_loss": 1.560214128713319,
+      "train_acc": 0.5209231439146528,
+      "val_acc": 0.5309888579387186
+    },
+    {
+      "epoch": 4,
+      "train_loss": 1.5214822910513568,
+      "train_acc": 0.5387328543435663,
+      "val_acc": 0.5470055710306406
+    },
+    {
+      "epoch": 5,
+      "train_loss": 1.475392026712296,
+      "train_acc": 0.5607663836272588,
+      "val_acc": 0.5905292479108635
+    },
+    {
+      "epoch": 6,
+      "train_loss": 1.4443663231562924,
+      "train_acc": 0.5774439364249946,
+      "val_acc": 0.5790389972144847
+    },
+    {
+      "epoch": 7,
+      "train_loss": 1.4201525644723454,
+      "train_acc": 0.5877639886784237,
+      "val_acc": 0.5438718662952646
+    },
+    {
+      "epoch": 8,
+      "train_loss": 1.406066085444591,
+      "train_acc": 0.5930328761158284,
+      "val_acc": 0.5866991643454039
+    },
+    {
+      "epoch": 9,
+      "train_loss": 1.3658257369716884,
+      "train_acc": 0.6074025691269322,
+      "val_acc": 0.6110724233983287
+    },
+    {
+      "epoch": 10,
+      "train_loss": 1.3369042484790912,
+      "train_acc": 0.6209884607010668,
+      "val_acc": 0.620125348189415
+    },
+    {
+      "epoch": 11,
+      "train_loss": 1.2991228856371815,
+      "train_acc": 0.6449814935771827,
+      "val_acc": 0.6312674094707521
+    },
+    {
+      "epoch": 12,
+      "train_loss": 1.2668066795682584,
+      "train_acc": 0.6573916829958633,
+      "val_acc": 0.6368384401114207
+    },
+    {
+      "epoch": 13,
+      "train_loss": 1.2357961180473294,
+      "train_acc": 0.6750707598519486,
+      "val_acc": 0.6382311977715878
+    },
+    {
+      "epoch": 14,
+      "train_loss": 1.1935638534355704,
+      "train_acc": 0.6944916176790769,
+      "val_acc": 0.6326601671309192
+    },
+    {
+      "epoch": 15,
+      "train_loss": 1.1522075707580746,
+      "train_acc": 0.7158719790986283,
+      "val_acc": 0.6479805013927576
+    },
+    {
+      "epoch": 16,
+      "train_loss": 1.1173171311766137,
+      "train_acc": 0.7323753537992598,
+      "val_acc": 0.6608635097493036
+    },
+    {
+      "epoch": 17,
+      "train_loss": 1.0882728253162532,
+      "train_acc": 0.7468321358589157,
+      "val_acc": 0.6591225626740947
+    },
+    {
+      "epoch": 18,
+      "train_loss": 1.0733113672487777,
+      "train_acc": 0.7527977356847376,
+      "val_acc": 0.6615598885793872
+    }
+  ],
+  "minutes": 58.1
+}

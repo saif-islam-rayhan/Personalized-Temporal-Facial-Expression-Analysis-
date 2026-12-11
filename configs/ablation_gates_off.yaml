@@ -1,0 +1,4 @@
+# Overlay: disable pose/jitter gates
+face:
+  gates:
+    enabled: false

@@ -1,0 +1,3 @@
+# Overlay: non-personalized baseline using all clip frames
+baseline:
+  mode: global_clip
