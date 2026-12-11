@@ -15,6 +15,8 @@ class ResearchMetrics
         $tuned = self::readJson($root.'/experiments/real_eval_tuned/results.json')['backends'] ?? [];
         $learned = self::readJson($root.'/experiments/real_learned/results.json');
         $learnedBest = $learned['runs'][$learned['best'] ?? ''] ?? [];
+        $learnedV3 = self::readJson($root.'/experiments/real_learned_v3/results.json');
+        $learnedV3Best = $learnedV3['runs'][$learnedV3['best'] ?? ''] ?? [];
 
         $syn = $eval['synthetic_rules'] ?? [];
         $abl = $eval['personalization_ablation']['by_mode'] ?? [];
@@ -60,6 +62,8 @@ class ResearchMetrics
             'learned_acc' => $learnedBest['accuracy'] ?? null,
             'learned_f1' => $learnedBest['macro_f1'] ?? null,
             'learned_runs' => $learned['runs'] ?? [],
+            'learned_v3_acc' => $learnedV3Best['accuracy'] ?? null,
+            'learned_v3_f1' => $learnedV3Best['macro_f1'] ?? null,
             'backbone' => $ft['pretrained_backbone'] ?? 'ImageNet ResNet18',
             'dataset' => $ft['dataset'] ?? 'FER-2013',
         ];

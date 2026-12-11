@@ -5,6 +5,7 @@
 @section('crumbs')<a href="{{ route('admin.dashboard') }}">Dashboard</a> / <a href="{{ route('admin.analyses.index') }}">Analyses</a> / New @endsection
 
 @section('content')
+@php $def = \App\Support\AppSettings::all(); $bsDef = rtrim(rtrim(number_format($def['default_baseline_seconds'], 1), '0'), '.'); @endphp
 @php $mode = $mode ?? 'upload'; @endphp
 <div class="mode-tabs" role="tablist" aria-label="Input">
     <button type="button" role="tab" data-mode="upload" aria-selected="{{ $mode === 'upload' ? 'true' : 'false' }}"><x-icon name="upload" :size="17"/> Upload a video</button>
@@ -24,7 +25,7 @@
                 <input type="file" name="video" accept="video/*" required>
                 <x-icon name="upload" :size="34"/>
                 <strong>Drop a video here, or click to choose</strong>
-                <small class="muted">MP4, MOV, WEBM or AVI, up to 100 MB</small>
+                <small class="muted">MP4, MOV, WEBM or AVI, up to {{ \App\Support\AppSettings::uploadLimitMb() }} MB</small>
                 <span class="fname"></span>
                 <video muted playsinline controls></video>
             </label>
@@ -33,8 +34,8 @@
                 <div class="a-field">
                     <label>Feature backend</label>
                     <div class="a-seg">
-                        <label><input type="radio" name="feature_backend" value="fer" checked><span>FER ResNet18</span></label>
-                        <label><input type="radio" name="feature_backend" value="landmarks"><span>Landmarks</span></label>
+                        <label><input type="radio" name="feature_backend" value="fer" @checked($def['default_backend'] === 'fer')><span>FER ResNet18</span></label>
+                        <label><input type="radio" name="feature_backend" value="landmarks" @checked($def['default_backend'] === 'landmarks')><span>Landmarks</span></label>
                     </div>
                     <small>FER uses the fine-tuned emotion network; landmarks use face geometry only.</small>
                 </div>
@@ -47,13 +48,13 @@
                     <small>Personal is the method. Global is only for comparison.</small>
                 </div>
                 <div class="a-field">
-                    <label for="bs">Baseline window: <output id="bsOut">8</output>s</label>
-                    <input id="bs" type="range" name="baseline_seconds" min="3" max="30" step="0.5" value="8" oninput="bsOut.value=this.value" style="accent-color:var(--a-teal)">
+                    <label for="bs">Baseline window: <output id="bsOut">{{ $bsDef }}</output>s</label>
+                    <input id="bs" type="range" name="baseline_seconds" min="3" max="30" step="0.5" value="{{ $bsDef }}" oninput="bsOut.value=this.value" style="accent-color:var(--a-teal)">
                     <small>How many opening seconds are calm.</small>
                 </div>
                 <div class="a-field">
                     <label for="smooth">Smoothing</label>
-                    <select id="smooth" name="smooth"><option value="moving_average">Moving average</option><option value="median">Median</option></select>
+                    <select id="smooth" name="smooth"><option value="moving_average" @selected($def['default_smooth'] === 'moving_average')>Moving average</option><option value="median" @selected($def['default_smooth'] === 'median')>Median</option></select>
                 </div>
             </div>
             <div class="a-field"><label for="notes">Notes (optional)</label><textarea id="notes" name="notes" placeholder="Context for this recording"></textarea></div>

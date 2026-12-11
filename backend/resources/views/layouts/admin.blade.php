@@ -4,7 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Admin') — PTFEA</title>
+    <title>@yield('title', 'Admin') — {{ $brand['name'] }}</title>
+    <link rel="icon" href="{{ $brand['favicon'] }}">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
     <script>if (localStorage.getItem('ptfea.sidebar') === 'mini') document.documentElement.classList.add('side-mini');</script>
@@ -36,8 +37,8 @@
 <div class="a-shell">
     <aside class="a-side" id="side">
         <a class="a-brand" href="{{ route('admin.dashboard') }}">
-            <span class="a-logo" aria-hidden="true"></span>
-            <span class="a-brand-t">PTFEA<small>Admin</small></span>
+            <span @class(['a-logo', 'has-img' => $brand['logo']]) @if($brand['logo']) style="background-image:url('{{ $brand['logo'] }}')" @endif aria-hidden="true"></span>
+            <span @class(['a-brand-t', 'is-long' => $brand['long']]) title="{{ $brand['name'] }}"><span class="a-brand-n">{{ $brand['name'] }}</span><small>Admin</small></span>
         </a>
         <nav class="a-nav" aria-label="Admin">
             @foreach($nav as $group => $items)
@@ -72,7 +73,7 @@
                 <button type="button" class="a-avatar" id="userBtn" aria-haspopup="menu" aria-expanded="false">{{ strtoupper($initials) }}</button>
                 <div class="a-menu" id="userMenu" role="menu">
                     <div class="a-menu-h"><strong>{{ $me->name }}</strong><span>{{ $me->email }}</span></div>
-                    <a href="{{ route('admin.settings') }}#profile" role="menuitem"><x-icon name="settings" :size="16"/> Profile &amp; password</a>
+                    <a href="{{ route('admin.settings', 'account') }}" role="menuitem"><x-icon name="settings" :size="16"/> Profile &amp; password</a>
                     <a href="{{ route('admin.activity') }}" role="menuitem"><x-icon name="activity" :size="16"/> Activity log</a>
                     <form method="POST" action="{{ route('logout') }}">@csrf<button type="submit" role="menuitem"><x-icon name="logout" :size="16"/> Sign out</button></form>
                 </div>
@@ -88,7 +89,7 @@
     </div>
 </div>
 
-<div class="busy" id="busy" role="status" aria-live="polite"><div class="busy-in"><div class="spin"></div><strong id="busyMsg">Running the PTFEA pipeline…</strong><p>Face tracking, features, baseline and classification. This can take up to a minute.</p></div></div>
+<div class="busy" id="busy" role="status" aria-live="polite"><div class="busy-in"><div class="spin"></div><strong id="busyMsg">Running the analysis pipeline…</strong><p>Face tracking, features, baseline and classification. This can take up to a minute.</p></div></div>
 
 {{-- command palette --}}
 <dialog class="a-palette" id="palette" aria-label="Search">

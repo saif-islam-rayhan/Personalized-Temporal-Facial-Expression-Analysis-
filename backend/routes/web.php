@@ -63,6 +63,12 @@ Route::prefix('admin')->middleware(['auth', 'admin'])->name('admin.')->group(fun
 
     Route::get('/activity', ActivityController::class)->name('activity');
 
-    Route::get('/settings', SettingsController::class)->name('settings');
+    Route::get('/settings/{tab?}', SettingsController::class)
+        ->whereIn('tab', array_keys(SettingsController::TABS))->name('settings');
+    Route::patch('/settings/general', [SettingsController::class, 'general'])->name('settings.general');
+    Route::patch('/settings/analysis', [SettingsController::class, 'analysis'])->name('settings.analysis');
     Route::patch('/settings/profile', [SettingsController::class, 'profile'])->name('settings.profile');
+    Route::post('/settings/sessions/logout-others', [SettingsController::class, 'logoutOthers'])->name('settings.sessions.logout');
+    Route::post('/settings/maintenance/{action}', [SettingsController::class, 'maintenance'])
+        ->whereIn('action', ['cache', 'failed', 'older', 'activity', 'backup'])->name('settings.maintenance');
 });

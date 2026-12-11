@@ -34,8 +34,8 @@
     $matrices = array_filter([
         'FER + personal baseline (default)' => $real['fer']['tpr']['confusion_matrix'] ?? null,
         'FER, talking-face config' => $tuned['fer']['tpr']['confusion_matrix'] ?? null,
-        'Learned head ('.($learned['best'] ?? '').')' => $learnedBest['confusion_matrix'] ?? null,
-        'Learned head on FER v3 ('.($learnedV3['best'] ?? '').')' => $v3Best['confusion_matrix'] ?? null,
+        'Learned head, FER v2 · '.implode(', ', $method($learned['best'] ?? '')) => $learnedBest['confusion_matrix'] ?? null,
+        'Learned head, FER v3 · '.implode(', ', $method($learnedV3['best'] ?? '')) => $v3Best['confusion_matrix'] ?? null,
     ]);
 @endphp
 
@@ -97,19 +97,26 @@
                     @if(isset($real[$k]))<tr><td>{{ $label }} <span class="tag">default</span></td><td class="num">{{ $pct($real[$k]['tpr']['accuracy']) }}</td><td class="num">{{ $pct($real[$k]['tpr']['macro_f1']) }}</td></tr>@endif
                     @if(isset($tuned[$k]))<tr><td>{{ $label }} <span class="tag">talking-face</span></td><td class="num">{{ $pct($tuned[$k]['tpr']['accuracy']) }}</td><td class="num">{{ $pct($tuned[$k]['tpr']['macro_f1']) }}</td></tr>@endif
                 @endforeach
-                @foreach(['FER v2 features' => $learned, 'FER v3 features (domain-adapted)' => $learnedV3] as $group => $set)
-                    @if(! empty($set['runs']))
-                        <tr class="grp"><td colspan="3">Learned head · {{ $group }}</td></tr>
-                        @foreach($set['runs'] as $name => $r)
-                            @php [$model, $feat] = $method($name); @endphp
-                            <tr @class(['is-best' => $name === ($set['best'] ?? null)])><td>{{ $model }} <span class="tag">{{ $feat }}</span>@if($name === ($set['best'] ?? null)) <span class="tag best">best</span>@endif</td><td class="num">{{ $pct($r['accuracy']) }}</td><td class="num">{{ $pct($r['macro_f1']) }}</td></tr>
-                        @endforeach
-                    @endif
-                @endforeach
+                @php $runNames = array_unique(array_merge(array_keys($learned['runs'] ?? []), array_keys($learnedV3['runs'] ?? []))); @endphp
+                @if($runNames)
+                    <tr class="grp"><td>Learned head · accuracy</td><td class="num">FER v2</td><td class="num">FER v3</td></tr>
+                    @foreach($runNames as $name)
+                        @php
+                            [$model, $feat] = $method($name);
+                            $r2 = $learned['runs'][$name] ?? null; $r3 = $learnedV3['runs'][$name] ?? null;
+                            $best2 = $name === ($learned['best'] ?? null); $best3 = $name === ($learnedV3['best'] ?? null);
+                        @endphp
+                        <tr @class(['is-best' => $best3])>
+                            <td>{{ $model }} <span class="tag">{{ $feat }}</span></td>
+                            <td class="num" @if($r2) title="macro-F1 {{ $pct($r2['macro_f1']) }}" @endif>{{ $r2 ? $pct($r2['accuracy']) : '—' }}@if($best2)<span class="best-dot" title="best on FER v2"></span>@endif</td>
+                            <td class="num" @if($r3) title="macro-F1 {{ $pct($r3['macro_f1']) }}" @endif><b>{{ $r3 ? $pct($r3['accuracy']) : '—' }}</b>@if($best3)<span class="best-dot" title="best on FER v3"></span>@endif</td>
+                        </tr>
+                    @endforeach
+                @endif
                 </tbody>
             </table>
         </div>
-        <p class="muted" style="font-size:.78rem;margin:.8rem 0 0;">Learned rows: every number is on an actor the model never saw. The best row was picked on the same folds, so it is slightly optimistic. FER v3 was fine-tuned on other CREMA-D actors (1013–1091), never on the 12 benchmark actors.</p>
+        <p class="muted" style="font-size:.78rem;margin:.8rem 0 0;">Learned rows show accuracy (hover for macro-F1); the dot marks the best model per backbone. Every number is on an actor the model never saw. The best row was picked on the same folds, so it is slightly optimistic. FER v3 was fine-tuned on other CREMA-D actors (1013–1091), never on the 12 benchmark actors.</p>
     </section>
 </div>
 
@@ -145,11 +152,12 @@
 @endif
 
 <div class="a-grid g-2">
-    @if($learnedBest)
+    @php $paRun = $v3Best ?: $learnedBest; $paName = $v3Best ? implode(', ', $method($learnedV3['best'])).' on FER v3' : ($learned['best'] ?? ''); @endphp
+    @if($paRun)
     <section class="a-card">
-        <div class="a-card-h"><div><h2>Learned head, per actor</h2><p>{{ $learned['best'] }} · accuracy on each held-out actor</p></div></div>
+        <div class="a-card-h"><div><h2>Learned head, per actor</h2><p>{{ $paName }} · accuracy on each held-out actor</p></div></div>
         <div class="hbars">
-            @foreach($learnedBest['per_actor_accuracy'] ?? [] as $actor => $acc)
+            @foreach($paRun['per_actor_accuracy'] ?? [] as $actor => $acc)
                 <div class="hbar" title="Actor {{ $actor }}: {{ $pct($acc, 0) }}">
                     <span class="l">Actor {{ $actor }}</span>
                     <span class="t"><span class="f" style="width: {{ 100 * $acc }}%; background: #338ced"></span></span>

@@ -54,7 +54,7 @@
         <div class="kpi-k"><x-icon name="analyses"/> Total runs</div>
         <div class="kpi-v" data-count="{{ $total }}">{{ $total }}</div>
         <div class="kpi-s">
-            <span class="delta {{ $delta > 0 ? 'up' : ($delta < 0 ? 'down' : 'flat') }}">{{ $delta > 0 ? '▲ +' : ($delta < 0 ? '▼ ' : '• ') }}{{ $delta }}</span> {{ $week }} this week vs {{ $prevWeek }} the week before
+            <span class="delta {{ $delta > 0 ? 'up' : ($delta < 0 ? 'down' : 'flat') }}">{{ $delta > 0 ? '▲ +' : ($delta < 0 ? '▼ ' : '• ') }}{{ $delta }}</span> {{ $week }} this week · {{ $prevWeek }} the week before
         </div>
         <svg class="kpi-spark" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
             <path class="area" d="M0,32 L{{ $spark }} L100,32 Z"/><path d="M{{ $spark }}"/>
@@ -78,9 +78,10 @@
     </div>
     <div class="a-card kpi reveal-up">
         <div class="kpi-k"><x-icon name="flask"/> Real-face T/P/R</div>
-        <div class="kpi-v">{{ $pct($metrics['learned_acc'] ?? $metrics['tuned_fer_acc'] ?? $metrics['real_fer_acc']) }}</div>
+        <div class="kpi-v">{{ $pct($metrics['learned_v3_acc'] ?? $metrics['learned_acc'] ?? $metrics['tuned_fer_acc'] ?? $metrics['real_fer_acc']) }}</div>
         <div class="kpi-s">
-            @if($metrics['learned_acc'] !== null) learned head, unseen actors
+            @if($metrics['learned_v3_acc'] !== null) learned head on FER v3, unseen actors
+            @elseif($metrics['learned_acc'] !== null) learned head, unseen actors
             @elseif($metrics['tuned_fer_acc'] !== null) tuned FER config, CREMA-D
             @else FER + personal baseline, CREMA-D @endif
             · global {{ $pct($metrics['real_global_acc']) }}
@@ -167,7 +168,8 @@
         <div class="a-card-h"><div><h2>Research snapshot</h2><p>T/P/R accuracy on real CREMA-D faces (chance 25%)</p></div><a class="a-link" href="{{ route('admin.experiments') }}">Experiments</a></div>
         <div class="hbars">
             @foreach(array_filter([
-                'Learned head' => $metrics['learned_acc'],
+                'Learned head · FER v3' => $metrics['learned_v3_acc'] ?? null,
+                'Learned head · FER v2' => $metrics['learned_acc'],
                 'Tuned FER' => $metrics['tuned_fer_acc'],
                 'FER + personal' => $metrics['real_fer_acc'],
                 'Landmarks' => $metrics['real_lmk_acc'],
@@ -184,7 +186,7 @@
     </section>
 
     <section class="a-card">
-        <div class="a-card-h"><div><h2>System health</h2><p>{{ $okChecks }}/{{ count($health) }} checks passing</p></div><a class="a-link" href="{{ route('admin.settings') }}">Settings</a></div>
+        <div class="a-card-h"><div><h2>System health</h2><p>{{ $okChecks }}/{{ count($health) }} checks passing</p></div><a class="a-link" href="{{ route('admin.settings', 'system') }}">Settings</a></div>
         <ul class="checks">
             @foreach($health as $c)
                 <li class="{{ $c['ok'] ? 'ok' : 'bad' }}"><x-icon :name="$c['ok'] ? 'check' : 'x'"/><span>{{ $c['label'] }}</span><code title="{{ $c['detail'] }}">{{ $c['detail'] }}</code></li>

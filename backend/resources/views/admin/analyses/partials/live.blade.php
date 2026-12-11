@@ -1,3 +1,4 @@
+@php $def = \App\Support\AppSettings::all(); $bsDef = rtrim(rtrim(number_format($def['default_baseline_seconds'], 1), '0'), '.'); @endphp
 @php use App\Support\LiveEngine; @endphp
 <section class="a-card live" data-live
     data-engine="{{ LiveEngine::url() }}"
@@ -65,8 +66,8 @@
         <div class="a-field">
             <label>Feature backend</label>
             <div class="a-seg">
-                <label><input type="radio" name="live_backend" value="fer" checked><span>FER ResNet18</span></label>
-                <label><input type="radio" name="live_backend" value="landmarks"><span>Landmarks</span></label>
+                <label><input type="radio" name="live_backend" value="fer" @checked($def['default_backend'] === 'fer')><span>FER ResNet18</span></label>
+                <label><input type="radio" name="live_backend" value="landmarks" @checked($def['default_backend'] === 'landmarks')><span>Landmarks</span></label>
             </div>
         </div>
         <div class="a-field">
@@ -77,8 +78,8 @@
             </div>
         </div>
         <div class="a-field">
-            <label for="liveBs">Baseline window: <output id="liveBsOut">8</output>s</label>
-            <input id="liveBs" type="range" min="3" max="30" step="0.5" value="8" oninput="liveBsOut.value=this.value" style="accent-color:var(--a-teal)">
+            <label for="liveBs">Baseline window: <output id="liveBsOut">{{ $bsDef }}</output>s</label>
+            <input id="liveBs" type="range" min="3" max="30" step="0.5" value="{{ $bsDef }}" oninput="liveBsOut.value=this.value" style="accent-color:var(--a-teal)">
         </div>
         <div class="live-buttons">
             <button type="button" class="btn btn-primary" data-live-start><x-icon name="play" :size="16"/> Start camera</button>

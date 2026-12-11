@@ -3,6 +3,7 @@
 @section('title', 'Analyze — PTFEA')
 
 @section('content')
+@php $def = \App\Support\AppSettings::all(); $bsDef = rtrim(rtrim(number_format($def['default_baseline_seconds'], 1), '0'), '.'); @endphp
 <div class="page wide">
     <p class="kicker">Live demo</p>
     <h1 class="page-title">Analyze a face video</h1>
@@ -15,7 +16,11 @@
         <div class="flash err">{{ session('error') }}</div>
     @endif
 
-    <div class="split">
+    @unless($def['public_uploads'])
+        <div class="flash err" role="status"><strong>The public demo is paused.</strong> Uploads and sample runs are switched off for now.@if($brand['email'] ?? null) Questions: <a href="mailto:{{ $brand['email'] }}">{{ $brand['email'] }}</a>.@endif You can still browse earlier results and the <a href="{{ route('research') }}">research page</a>.</div>
+    @endunless
+
+    <div @class(['split', 'is-paused' => ! $def['public_uploads']]) @unless($def['public_uploads']) aria-disabled="true" inert @endunless>
         <div class="panel">
             <h2 class="panel-title">Upload</h2>
             <form method="POST" action="{{ route('analyses.store') }}" enctype="multipart/form-data">
@@ -24,8 +29,8 @@
                 <input type="file" name="video" accept="video/*" required>
                 <label>Feature backend</label>
                 <select name="feature_backend">
-                    <option value="fer" selected>FER ResNet (ImageNet → FER-2013)</option>
-                    <option value="landmarks">Landmarks geometry</option>
+                    <option value="fer" @selected($def['default_backend'] === 'fer')>FER ResNet (ImageNet → FER-2013)</option>
+                    <option value="landmarks" @selected($def['default_backend'] === 'landmarks')>Landmarks geometry</option>
                 </select>
                 <label>Baseline mode</label>
                 <select name="baseline_mode">
@@ -33,11 +38,11 @@
                     <option value="global_clip">global_clip (ablation)</option>
                 </select>
                 <label>Calibration seconds</label>
-                <input type="number" name="baseline_seconds" value="8" min="3" max="30" step="0.5">
+                <input type="number" name="baseline_seconds" value="{{ $bsDef }}" min="3" max="30" step="0.5">
                 <label>Smoothing</label>
                 <select name="smooth">
-                    <option value="moving_average">moving_average</option>
-                    <option value="median">median</option>
+                    <option value="moving_average" @selected($def['default_smooth'] === 'moving_average')>moving_average</option>
+                    <option value="median" @selected($def['default_smooth'] === 'median')>median</option>
                 </select>
                 <button class="btn btn-primary" style="margin-top:1.2rem;" type="submit">Run PTFEA</button>
             </form>

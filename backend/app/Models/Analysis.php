@@ -46,6 +46,18 @@ class Analysis extends Model
         return $this->belongsTo(User::class);
     }
 
+    /** Remove this analysis' upload and result folders (only inside storage/app/ptfea). */
+    public function deleteFiles(): void
+    {
+        $base = realpath(storage_path('app/ptfea'));
+        foreach (['uploads', 'results'] as $kind) {
+            $dir = realpath(storage_path('app/ptfea/'.$kind.'/'.$this->uuid));
+            if ($base && $dir && str_starts_with($dir, $base.DIRECTORY_SEPARATOR) && is_dir($dir)) {
+                \Illuminate\Support\Facades\File::deleteDirectory($dir);
+            }
+        }
+    }
+
     /** Head class without the stability suffix, e.g. "Recurrent/Unstable" -> "Recurrent". */
     public function getClassHeadAttribute(): ?string
     {

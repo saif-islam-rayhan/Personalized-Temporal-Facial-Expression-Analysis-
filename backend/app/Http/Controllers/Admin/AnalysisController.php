@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\ActivityLog;
 use App\Models\Analysis;
+use App\Support\AppSettings;
 use App\Services\PtfeaRunner;
 use App\Support\SampleClips;
 use Illuminate\Database\Eloquent\Builder;
@@ -47,7 +48,7 @@ class AnalysisController extends Controller
     public function store(Request $request, PtfeaRunner $runner): RedirectResponse
     {
         $data = $request->validate([
-            'video' => ['required', 'file', 'max:102400'],
+            'video' => ['required', 'file', 'max:'.(AppSettings::uploadLimitMb() * 1024)],
             'baseline_mode' => ['nullable', 'in:personal,global_clip'],
             'baseline_seconds' => ['nullable', 'numeric', 'min:3', 'max:30'],
             'smooth' => ['nullable', 'in:moving_average,median'],
@@ -64,9 +65,9 @@ class AnalysisController extends Controller
             'video_path' => $stored['path'],
             'status' => 'pending',
             'baseline_mode' => $data['baseline_mode'] ?? 'personal',
-            'baseline_seconds' => (float) ($data['baseline_seconds'] ?? 8),
-            'smooth' => $data['smooth'] ?? 'moving_average',
-            'feature_backend' => $data['feature_backend'] ?? 'fer',
+            'baseline_seconds' => (float) ($data['baseline_seconds'] ?? AppSettings::get('default_baseline_seconds')),
+            'smooth' => $data['smooth'] ?? AppSettings::get('default_smooth'),
+            'feature_backend' => $data['feature_backend'] ?? AppSettings::get('default_backend'),
             'notes' => $data['notes'] ?? null,
             'source' => ($data['source'] ?? null) === 'camera' ? 'camera' : 'admin',
             'user_id' => $request->user()->id,
@@ -282,12 +283,6 @@ class AnalysisController extends Controller
     /** Remove uploaded video + result folder for an analysis stored under storage/app/ptfea. */
     private function deleteFiles(Analysis $analysis): void
     {
-        $base = realpath(storage_path('app/ptfea'));
-        foreach (['uploads', 'results'] as $kind) {
-            $dir = realpath(storage_path('app/ptfea/'.$kind.'/'.$analysis->uuid));
-            if ($base && $dir && str_starts_with($dir, $base.DIRECTORY_SEPARATOR) && is_dir($dir)) {
-                \Illuminate\Support\Facades\File::deleteDirectory($dir);
-            }
-        }
+        $analysis->deleteFiles();
     }
 }

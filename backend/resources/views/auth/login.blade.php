@@ -3,7 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Admin login — PTFEA</title>
+    <title>Admin login — {{ $brand['name'] }}</title>
+    <link rel="icon" href="{{ $brand['favicon'] }}">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     <link rel="stylesheet" href="{{ asset('css/site.css') }}">
 </head>
@@ -12,7 +13,7 @@
     <section class="l-art" aria-label="Animated face tracked against its personal baseline">
         <div class="login-scene" data-ptfea-scene data-layout="portrait"></div>
         <div class="l-art-copy">
-            <a class="brand x-brand" href="{{ route('landing') }}"><span class="x-logo" aria-hidden="true"></span>PTFEA</a>
+            <a @class(['brand', 'x-brand', 'is-long' => $brand['long']]) href="{{ route('landing') }}" title="{{ $brand['name'] }}"><span @class(['x-logo', 'has-img' => $brand['logo']]) @if($brand['logo']) style="background-image:url('{{ $brand['logo'] }}')" @endif aria-hidden="true"></span><span class="x-brand-n">{{ $brand['name'] }}</span></a>
             <h2>Every face measured against its own normal.</h2>
             <p>Track runs, compare results and manage the analysis engine from one place.</p>
         </div>
@@ -21,7 +22,7 @@
     <section class="l-form">
         <div class="l-card">
             <h1>Welcome back</h1>
-            <p class="sub">Sign in to the PTFEA admin panel.</p>
+            <p class="sub">Sign in to the {{ $brand['name'] }} admin panel.</p>
 
             @if($errors->any())
                 <div class="flash err" role="alert">

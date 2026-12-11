@@ -35,6 +35,12 @@
         'zap' => 'M13 2L3 14h9l-1 8 10-12h-9z',
         'camera' => 'M23 7l-7 5 7 5zM1 5h15v14H1z',
         'stop' => 'M6 6h12v12H6z',
+        'image' => 'M3 3h18v18H3zM8.5 10a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM21 15l-5-5L5 21',
+        'monitor' => 'M2 3h20v14H2zM8 21h8M12 17v4',
+        'phone' => 'M7 2h10v20H7zM11 18h2',
+        'database' => 'M12 2C7 2 4 3.3 4 5v14c0 1.7 3 3 8 3s8-1.3 8-3V5c0-1.7-3-3-8-3zM4 5c0 1.7 3 3 8 3s8-1.3 8-3M4 12c0 1.7 3 3 8 3s8-1.3 8-3',
+        'lock' => 'M5 11h14v11H5zM8 11V7a4 4 0 0 1 8 0v4',
+        'mail' => 'M2 4h20v16H2zM22 6l-10 7L2 6',
     ];
 @endphp
 <svg {{ $attributes->merge(['class' => 'ico']) }} width="{{ $size }}" height="{{ $size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $paths[$name] ?? $paths['file'] }}"/></svg>

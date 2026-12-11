@@ -218,3 +218,10 @@ body { background: radial-gradient(120% 80% at 10% -10%, #0e2a3d 0%, var(--ink) 
   .l-art .hud-read, .l-art .hud-class { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .x-spark path { stroke-dashoffset: 0; } }
+.split.is-paused { opacity: .45; filter: grayscale(.6); pointer-events: none; user-select: none; }
+/* uploaded logo (Settings → General) */
+.x-logo.has-img { background: center / contain no-repeat; border: 0; border-radius: 6px; width: 1.75rem; height: 1.75rem; }
+.x-logo.has-img::after { display: none; }
+
+.x-brand { min-width: 0; }
+.x-brand.is-long .x-brand-n { font-size: .82rem; line-height: 1.15; max-width: 24ch; letter-spacing: .02em; }
